@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>KFUPM LOGISTICS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0c1f4f">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="KFUPM LOGISTICS: a bilingual Arabic and English platform for transport and event orders, with a sign-in door for each role. Managers get an order follow-up page and analytics by day, week, month or custom dates; dispatchers get a drag-and-drop trip calendar, indicators and a deep analysis page; supervisors share one read-only page of approved trips for the next seven days. Also known as a trip planner or fleet scheduler.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1020,#eef1ff);--mute:light-dark(#555c75,#a5acc8);
+--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#dbe1f5,#2a3354);--card:light-dark(#fff,#1a2140);
+--blue:#1f54dd;--link:light-dark(#1f54dd,#9db2ff);--bad:light-dark(#c4210b,#ff8a75);--badbg:light-dark(#ffe6e1,#48160e);--warn:light-dark(#7a4a00,#ffcf7a);--warnbg:light-dark(#fff1d3,#3d2b06);--ok:light-dark(#0a6b45,#74dcb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:nowrap}
+button:hover{border-color:var(--link)}button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+button.risk{color:var(--bad)}
+input,select,textarea{width:100%;min-height:42px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--blue)}
+:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+[hidden]{display:none!important}
+bdi,.n{font-variant-numeric:tabular-nums}.n bdi{direction:ltr}.m{color:var(--mute)}
+.s0{--c:light-dark(#8088a0,#8f98b8);--on:#fff}.s1{--c:light-dark(#1f6fe0,#338ced);--on:#fff}.s2{--c:#ec5a2a;--on:#1a0800}.s3{--c:light-dark(#00b894,#00a888);--on:#00140f}.s4{--c:light-dark(#8b1a6b,#c45aa8);--on:#fff}.s5{--c:light-dark(#f5b800,#d9a005);--on:#1c1400}
+.s0,.s1,.s2,.s3,.s4,.s5{--t:color-mix(in srgb,var(--c) 17%,var(--bg))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#0c1f4f;border-bottom:2px solid #d8a95c;color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:9px 16px}
+.top h1{direction:ltr;letter-spacing:0;font-size:21px;line-height:1.2;margin:0;font-weight:700}
+.top button{background:transparent;border-color:#ffffff66;color:#fff}.top button:hover{background:#ffffff22}
+.seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--zone);overflow-x:auto;max-width:100%}
+.seg button{border:0;background:none;flex:none;min-height:36px;border-radius:9px;padding:4px 13px}.seg [aria-pressed=true]{background:var(--blue);color:#fff;font-weight:500}
+.top .seg{background:#ffffff26}.top .seg button{color:#fff}.top .ic{display:none;vertical-align:middle}.top .sh2{display:none}.top .seg [aria-pressed=true]{background:#fff;color:#1f54dd;font-weight:700}
+.acts{display:flex;gap:6px;margin-inline-start:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:6px}.nav b{font-weight:700}.nav button{padding-inline:12px}
+.cus{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}.cus label{display:flex;gap:6px;align-items:center}.cus input{width:158px;min-height:38px}
+.end{margin-inline-start:auto;display:flex;gap:6px}
+@media(max-width:720px){.top{gap:7px 10px}.top button,.bar button{padding-inline:10px}.bar{padding-block:7px}.end{margin-inline-start:0}#pages{order:3}.top .acts{margin-inline-start:auto}body{overflow-y:auto;height:auto;min-height:100%}#cal{min-height:72vh;max-height:86vh;flex:none!important}}
+</style>
+<style>
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#login{position:fixed;inset:0;z-index:40;color-scheme:dark;color:#fff;background:#0c111a;display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);overflow:auto}
+#login .pic{position:relative;overflow:hidden;background:#0b1a44;border-inline-end:2px solid #d8a95c;min-height:0}#login .pic svg{position:absolute;inset:0;width:100%;height:100%}
+#login .pic div{position:relative;background:linear-gradient(#0f2659 68%,#0f265900);padding:clamp(22px,4.5vw,60px)}#login h1{margin:0;font-size:clamp(28px,4.3vw,60px);line-height:1.08;font-weight:700;direction:ltr;text-align:start;text-shadow:0 2px 24px #08153a}[dir=rtl] #login h1{text-align:right}#login .pic p{margin:8px 0 0;color:#c3d2f3;font-size:clamp(15px,1.5vw,20px)}
+#login .side{position:relative;display:grid;place-items:center;padding:84px clamp(18px,4vw,60px) 40px;background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/50px 50px}
+#login form{width:min(470px,100%);display:grid;gap:18px}#login h2{margin:0;font-size:clamp(28px,3vw,38px);line-height:1.2}#login label{color:#a9b4c6}
+.fi{position:relative;margin-top:7px;color:#a9b4c6}.fi>.ic{position:absolute;inset-inline-start:15px;top:16px;pointer-events:none}.fi input,.fi select{min-height:54px;padding-inline:50px;background:#1c2433;border:1px solid #48536a;color:#fff;border-radius:9px;font-size:18px;appearance:none}.fi input:focus,.fi select:focus{outline:0;border-color:#4a7dff;box-shadow:0 0 0 3px #2f62ea66}.fi option{background:#1c2433;color:#fff}
+.fi button{position:absolute;inset-inline-end:5px;top:5px;min-height:44px;width:44px;padding:0;border:0;background:none;color:#a9b4c6;display:grid;place-items:center}.fi .ch{inset-inline-start:auto;inset-inline-end:15px}
+#login .rem{display:flex;gap:11px;align-items:center;color:#dfe6f2}#login .rem input{width:24px;height:24px;min-height:0;margin:0}#login .main{min-height:58px;font-size:20px;font-weight:700;border:1px solid #d8a95c;border-radius:9px;background:#1f54dd;display:flex;align-items:center;justify-content:center}#login .main:hover{background:#2b63f2}#lerr{margin:0;color:#ff9c8b;font-weight:500;min-height:23px}#login .tip{margin:-6px 0 0;font-size:14px;color:#8e9ab0}
+.lang2{position:absolute;top:18px;inset-inline-end:18px;z-index:1}
+.mv{animation:mv 9s linear infinite}@keyframes mv{from{stroke-dashoffset:263}to{stroke-dashoffset:-526}}
+@media(max-width:900px){#login{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(236px,40vh) auto;align-content:start}#login .pic{border-inline-end:0;border-bottom:2px solid #d8a95c}#login .pic div{padding:20px 18px}#login .side{padding:26px 18px 34px;place-items:start center;position:static}#login form{gap:14px}.lang2{top:12px;inset-inline-end:12px;background:#0c111acc}#login h1{font-size:clamp(21px,6.2vw,34px);padding-inline-end:142px;text-align:start!important}[dir=rtl] #login h1{direction:rtl}}
+@media(max-height:560px) and (min-width:901px){#login .side{padding-block:70px 20px}}
+#me{font-weight:500}
+.lgs{display:flex;border:1px solid #ffffff66;border-radius:10px;overflow:hidden;flex:none}.lgs button{border:0!important;border-radius:0;background:none;color:#fff;min-height:40px;padding:4px 12px}.lgs button[aria-pressed=true]{background:#fff!important;color:#0c1f4f!important;font-weight:700}
+@media(max-width:720px){.lgs button{padding:4px 9px!important;width:auto!important;font-size:14px;min-height:42px}.top{gap:8px!important}}
+</style>
+<section id="login"><div class="pic"><svg viewBox="0 0 600 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17367a"/><stop offset="1" stop-color="#08153a"/></linearGradient><radialGradient id="hb"><stop offset=".2" stop-color="#58c4ff" stop-opacity=".75"/><stop offset="1" stop-color="#58c4ff" stop-opacity="0"/></radialGradient><radialGradient id="hg"><stop offset=".2" stop-color="#e9b05a" stop-opacity=".6"/><stop offset="1" stop-color="#e9b05a" stop-opacity="0"/></radialGradient><linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4384"/><stop offset="1" stop-color="#0c1c46"/></linearGradient><pattern id="bl" width="74" height="74" patternUnits="userSpaceOnUse" patternTransform="matrix(.9 -.48 .9 .48 0 0)"><path d="M0 0H74M0 0V74" stroke="#2c5096" stroke-width="2.5" opacity=".45"/><path d="M10 12h24v20H10z" fill="#1c3b7b" opacity=".35"/></pattern>
+<g id="wh" stroke="#6fa6e8" stroke-width="1.3" stroke-linejoin="round"><path d="M0 0L-50-25V-55L-25-61L0-30z" fill="#1d3d7a"/><path d="M0 0L80-40V-70L0-30z" fill="#152f63"/><path d="M0-30L80-70L55-101L-25-61z" fill="#2a5096"/><path d="M-50-55L-25-61L55-101L30-95z" fill="#234585"/><path d="M12-6V-24L24-30V-12zM36-18V-36L48-42V-24z" fill="#0e2350"/><path d="M-36-18V-38L-20-30V-10z" fill="#0e2350"/><path d="M20-40L-5-71M40-50L15-81M60-60L35-91" opacity=".5"/></g></defs>
+<path d="M0 0H600V820H0z" fill="url(#bg)"/><path d="M0 200H600V690H0z" fill="url(#bl)"/>
+<g fill="none" stroke="#3a66ad" opacity=".45"><path d="M600 215c-60 5-120 40-105 85s70 20 105 45M600 240c-45 5-90 28-78 58s50 12 78 30M600 263c-30 4-60 18-52 35s34 8 52 18M600 190c-80 0-150 55-130 118s90 40 130 62"/></g>
+<g fill="none" stroke="#28508f" stroke-linecap="round"><path d="M-10 240L250 370L610 560" stroke-width="13"/><path d="M-10 590L230 460L350 370L470 190" stroke-width="13"/><path d="M-10 400C90 420 150 540 230 600S330 700 330 830" stroke-width="16"/><path d="M130 180C160 280 60 340-10 350" stroke-width="7"/><path d="M610 400L350 640L300 830" stroke-width="9"/></g><path d="M-10 240L250 370L610 560M-10 590L230 460L350 370L470 190" fill="none" stroke="#7fa9e6" stroke-width="1.2" stroke-dasharray="9 9" opacity=".6"/>
+<use href="#wh" transform="translate(190 430) scale(1.25)"/><use href="#wh" transform="translate(440 440) scale(1.35)"/><use href="#wh" transform="translate(130 590) scale(1.05)"/><use href="#wh" transform="translate(270 470) scale(0.55)"/><use href="#wh" transform="translate(300 505) scale(0.5)"/>
+<g fill="none" stroke-linecap="round"><path id="rb" d="M80 690V640L228 540L346 440C330 390 270 380 238 310L330 252" stroke="#58c4ff" stroke-width="11" opacity=".22"/><path d="M80 690V640L228 540L346 440C330 390 270 380 238 310L330 252" stroke="#7fd4ff" stroke-width="3"/><path d="M330 252L402 302C330 370 360 390 346 440L455 505C480 530 440 560 470 580L528 612" stroke="#e9b05a" stroke-width="10" opacity=".18"/><path d="M330 252L402 302C330 370 360 390 346 440L455 505C480 530 440 560 470 580L528 612M402 302L482 374" stroke="#f0bd6d" stroke-width="2.5"/><path class="mv" d="M80 690V640L228 540L346 440L455 505C480 530 440 560 470 580L528 612" stroke="#fff" stroke-width="3" stroke-dasharray="3 260"/></g>
+<circle cx="228" cy="540" r="17" fill="url(#hb)"/><circle cx="228" cy="540" r="5.5" fill="#c9f0ff"/><circle cx="346" cy="440" r="17" fill="url(#hb)"/><circle cx="346" cy="440" r="5.5" fill="#c9f0ff"/><circle cx="238" cy="310" r="17" fill="url(#hb)"/><circle cx="238" cy="310" r="5.5" fill="#c9f0ff"/><circle cx="80" cy="690" r="17" fill="url(#hb)"/><circle cx="80" cy="690" r="5.5" fill="#c9f0ff"/><circle cx="330" cy="252" r="17" fill="url(#hg)"/><circle cx="330" cy="252" r="5.5" fill="#ffd591"/><circle cx="402" cy="302" r="17" fill="url(#hg)"/><circle cx="402" cy="302" r="5.5" fill="#ffd591"/><circle cx="482" cy="374" r="17" fill="url(#hg)"/><circle cx="482" cy="374" r="5.5" fill="#ffd591"/><circle cx="528" cy="612" r="17" fill="url(#hg)"/><circle cx="528" cy="612" r="5.5" fill="#ffd591"/>
+<g transform="translate(540 545)" fill="none" stroke="#a9c8f5" stroke-width="1.2"><path d="M0-20L4-4L20 0L4 4L0 20L-4 4L-20 0L-4-4z" fill="#a9c8f5" fill-opacity=".35"/><circle r="12"/></g>
+<path d="M0 760H600V820H0z" fill="#060f2b"/><path d="M0 788H600" stroke="#3a6fc0" stroke-width="2" stroke-dasharray="34 26" opacity=".8"/><path d="M0 760H600" stroke="#3f8de0" stroke-width="1.5"/><path d="M0 808H600" stroke="#e9b05a" stroke-width="1.5" opacity=".7"/>
+<ellipse cx="320" cy="787" rx="215" ry="7" fill="#02071a"/><path d="M232 618H508V736H232z" fill="url(#bx)" stroke="#5fb4ff" stroke-width="2"/><path d="M244 700H330C350 700 356 652 384 652H496" fill="none" stroke="#5fb4ff" stroke-width="3"/><path d="M244 710H336C360 710 364 662 390 662H496" fill="none" stroke="#e9b05a" stroke-width="3"/><path d="M232 632V618H246M494 618H508V632M508 722V736H494M246 736H232V722" fill="none" stroke="#f0bd6d" stroke-width="3"/>
+<path d="M226 744V628C200 630 170 640 156 656L136 704C132 716 132 730 132 748H226z" fill="#17336b" stroke="#6fbcff" stroke-width="2" stroke-linejoin="round"/><path d="M160 664H200V702H146z" fill="#050c22" stroke="#4d9be8" stroke-width="1.5"/><path d="M206 660H220V744H206z" fill="none" stroke="#3f7fcc"/><path d="M132 722h18l-4 12h-14z" fill="#d6f3ff"/><path d="M132 728L70 744V756L132 740z" fill="#9fdcff" opacity=".14"/><path d="M132 744H512V760H132z" fill="#0a1838" stroke="#3f7fcc"/><path d="M270 752H350L362 744H410" fill="none" stroke="#e9b05a" stroke-width="2"/><path d="M508 740h7v14h-7z" fill="#ff5a4a"/><circle cx="178" cy="768" r="19" fill="#060d20" stroke="#4d9be8" stroke-width="2"/><circle cx="178" cy="768" r="9" fill="#16305f" stroke="#8fd0ff" stroke-width="2"/><circle cx="420" cy="768" r="19" fill="#060d20" stroke="#4d9be8" stroke-width="2"/><circle cx="420" cy="768" r="9" fill="#16305f" stroke="#8fd0ff" stroke-width="2"/><circle cx="468" cy="768" r="19" fill="#060d20" stroke="#4d9be8" stroke-width="2"/><circle cx="468" cy="768" r="9" fill="#16305f" stroke="#8fd0ff" stroke-width="2"/></svg><div><h1>KFUPM LOGISTICS</h1><p data-ar="نظام إدارة وجدولة الأسطول والعمليات اللوجستية" data-en="Fleet and logistics scheduling"></p></div></div>
+<div class="side"><form id="lf" novalidate><h2 data-ar="تسجيل الدخول" data-en="Sign in"></h2>
+<label><span data-ar="الدخول بصفة" data-en="Sign in as"></span><div class="fi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.500 0 2.800.3 4 .9M16 17l2 2 4-4"/></svg><select id="l-role"></select><svg viewBox="0 0 24 24" class="ic ch" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></label>
+<div><label for="l-pw" data-ar="كلمة المرور" data-en="Password"></label><div class="fi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg><input type="password" id="l-pw" autocomplete="off"><button type="button" id="l-eye"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<p class="tip" data-ar="كلمة مرور المنصة، وليست كلمة مرور حسابك الجامعي." data-en="The platform password, not your university account password."></p>
+<label class="rem"><input type="checkbox" id="l-rem"><span data-ar="تذكرني على هذا الجهاز" data-en="Remember me on this device"></span></label>
+<button class="main" id="l-go" data-ar="دخول" data-en="Sign in"></button><p id="lerr" role="alert"></p></form>
+<div class="lgs lang2" role="group" aria-label="Language"><button type="button" data-lang="ar" lang="ar">عربي</button><button type="button" data-lang="en" lang="en">English</button></div></div></section>
+<header class="top">
+<h1>KFUPM LOGISTICS</h1>
+<div class="lgs" role="group" aria-label="Language"><button type="button" data-lang="ar" lang="ar">عربي</button><button type="button" data-lang="en" lang="en">English</button></div>
+<div class="seg" id="pages" role="group"></div>
+<div class="acts"><span id="me" style="align-self:center"></span><button id="cfg"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-ar="الإعدادات" data-en="Settings"></span></button><claude-share></claude-share><button id="out"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span data-ar="خروج" data-en="Sign out"></span></button></div>
+</header>
+<div class="bar" id="bar">
+<div class="seg" id="ranges" role="group"></div>
+<div class="nav" id="nav"><button id="prev"></button><button id="today" data-ar="اليوم" data-en="Today"></button><button id="next"></button><b id="range"></b></div>
+<div class="cus" id="one"><input type="date" id="oned"></div><div class="cus" id="cus"><label><span data-ar="من" data-en="From"></span><input type="date" id="from"></label><label><span data-ar="إلى" data-en="To"></span><input type="date" id="to"></label></div>
+<div class="end"><div class="seg" id="lays" role="group"></div><button id="undo" disabled data-ar="تراجع" data-en="Undo"></button><button id="csv" hidden data-ar="تصدير" data-en="Export"></button></div>
+</div>
+<style>
+#note{background:var(--warnbg);color:var(--warn);padding:7px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.tray{background:var(--zone);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:stretch}
+.find{flex:none;width:236px;display:grid;gap:6px;align-content:start}
+#list{flex:1;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;min-height:104px;border-radius:12px}
+#list.drop{outline:2px dashed var(--link);outline-offset:2px}
+.ord{flex:none;width:206px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:13px;line-height:1.45;text-align:start;white-space:normal;display:block;min-height:0}
+.ord b{font-size:17px}.ord span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord .h{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pr{font-style:normal;font-size:13px;padding:0 7px;border-radius:4px;background:var(--zone)}.pr.p0{background:var(--badbg);color:var(--bad);font-weight:700}.pr.p1{background:var(--warnbg);color:var(--warn)}
+.void{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;align-content:center;color:var(--mute)}
+.void p{margin:0;max-width:46ch}
+.cap{display:flex;gap:6px 18px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.cap>*{flex:none}.who{display:flex;gap:6px;margin-inline-start:auto}.who button{min-height:34px;padding:2px 10px;border-radius:20px;background:var(--t);border:2px solid transparent}.who button::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-inline-end:7px}.who [aria-pressed=true]{border-color:var(--c);font-weight:700}.cap h2{font-size:15px;margin:0;font-weight:700}
+.meter{display:flex;align-items:center;gap:8px}.meter b{font-size:19px}.meter i{display:block;width:38px;height:8px;background:var(--line);border-radius:2px;overflow:hidden}.meter i::before{content:"";display:block;height:100%;width:var(--w);background:var(--blue)}
+.meter.full i::before{background:var(--bad)}.meter.full b{color:var(--bad)}
+@media(max-width:720px){.tray{flex-direction:column;gap:8px;padding-block:8px}.find{width:auto;grid-template-columns:1fr auto}.find label{grid-column:1/-1}#list{min-height:96px}}
+</style>
+<div id="note" hidden></div>
+<section class="tray" id="tray">
+<div class="find"><label for="q"><b data-ar="الطلبات غير المجدولة" data-en="Unscheduled orders"></b> <span id="cnt" class="n"></span></label>
+<input id="q" type="search" autocomplete="off"><button type="button" class="main" id="newo" data-pg="add" data-ar="طلب جديد" data-en="New order"></button></div>
+<div id="list"></div>
+</section>
+<section class="cap" id="cap"></section>
+<style>
+#cal{flex:1;overflow:auto;position:relative;overscroll-behavior:contain}
+.wk{display:grid;width:100%}
+.dh{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:2px solid var(--ink);border-inline-start:1px solid var(--line);padding:6px 8px;text-align:start;border-radius:0;border-top:0;border-inline-end:0;min-height:54px;line-height:1.3}
+.dh b{display:block}.dh small{font-size:13px;color:var(--mute)}.dh.tod b{color:var(--link)}.dh.sel{background:var(--zone)}
+.dh.corner{inset-inline-start:0;z-index:5;border-inline-start:0}
+.tc{position:sticky;inset-inline-start:0;z-index:3;background:var(--bg);font-size:13px;color:var(--mute)}
+.tc span{position:absolute;inset-inline:0;padding-inline-start:10px;transform:translateY(-1px)}
+.dc{position:relative;border-inline-start:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--slot)}
+.off{background:repeating-linear-gradient(135deg,var(--zone) 0 8px,transparent 8px 16px)!important}
+.dc.off>p{position:absolute;inset:0;margin:auto;height:fit-content;text-align:center;font-weight:700;color:var(--mute);line-height:1.7}
+.out{position:absolute;inset-inline:0;background:repeating-linear-gradient(135deg,var(--zone) 0 6px,transparent 6px 12px)}
+.trip{position:absolute;border-radius:9px;font-size:13px;line-height:1.4;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:var(--t);color:var(--ink);z-index:1;border:1.5px solid var(--c)}
+.trip strong{background:var(--c);color:var(--on);padding:1px 8px;font-size:14px}.trip>div:not(.grip),.trip>span{padding-inline:8px}.trip.dim,.chip.dim{display:none}
+.trip.bad,.chip.bad{box-shadow:0 0 0 3px var(--bad)}
+.trip.over,.chip.over{outline:3px solid var(--link);outline-offset:-1px}
+.trip strong,.trip span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trip .os{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0;white-space:normal}
+.o{background:var(--bg);color:var(--ink);border-radius:3px;padding:0 6px;font-weight:700;cursor:grab}
+.grip{position:absolute;bottom:0;inset-inline:0;height:16px;cursor:ns-resize;touch-action:none;background:linear-gradient(transparent,var(--t) 40%)}.grip::after{content:'';position:absolute;bottom:4px;inset-inline:calc(50% - 20px);height:5px;border-radius:3px;background:var(--c)}.grip:hover::after{inset-inline:calc(50% - 30px)}
+.plus{position:absolute;inset-inline:3px;border-radius:9px;border:1.5px dashed var(--link);color:var(--link);font-weight:700;font-size:14px;display:grid;place-items:center;pointer-events:none;z-index:0}.dc:not(.off),.cell[data-day]:not(.off){cursor:pointer}
+.ghost{position:absolute;inset-inline:3px;border-radius:9px;background:light-dark(#1f54dd26,#9db2ff33);border:2px solid var(--link);z-index:3;pointer-events:none;font-size:13px;line-height:1.35;padding:3px 7px;font-weight:700;overflow:visible}
+.ghost.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.ghost span{background:var(--bg);border-radius:3px;padding:0 4px}
+.nowl{position:absolute;inset-inline:0;height:2px;background:var(--bad);z-index:0;pointer-events:none}
+#fly{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:5px 11px;font-weight:700;font-size:14px;max-width:280px}
+.mo{display:grid;grid-template-columns:repeat(6,minmax(118px,1fr)) minmax(58px,.4fr);min-width:766px;width:100%}
+.mo .dh{min-height:0;padding:5px 8px;font-weight:700}
+.mt{grid-column:1/-1;margin:0;padding:14px 16px 6px;font-size:21px}
+.cell{border:0;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);min-height:104px;padding:4px 6px 8px;display:flex;flex-direction:column;gap:3px;font-size:13px;width:0;min-width:100%}
+.cell.drop{background:var(--zone);box-shadow:inset 0 0 0 2px var(--link)}.cell.drop.no{background:var(--badbg);box-shadow:inset 0 0 0 2px var(--bad)}
+.cell>button{border:0;background:none;padding:0;min-height:26px;display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%}.cell>button b{font-size:15px}.cell.off>button{white-space:normal;text-align:end;line-height:1.3;align-items:flex-start}.cell.tod>button b{background:var(--blue);color:#fff;border-radius:4px;padding:0 7px}
+.chip{background:var(--t);border-inline-start:0;border-radius:7px;padding:2px 7px;cursor:grab;box-shadow:inset 0 0 0 1.5px var(--c);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;line-height:1.4}
+.chip span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip b::before,.who2::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:5px}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 26px;padding:18px 16px}
+.yr h2{margin:0 0 6px;font-size:18px}.mi{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}.mi small{font-size:13px;color:var(--mute)}
+.mi button{padding:2px 0;min-height:40px;border:0;border-radius:7px;background:var(--zone);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;line-height:1.4}.mi button.off{opacity:.65}.mi .tod{outline:2px solid var(--link)}.mi .drop{outline:2px solid var(--link)}.mi .drop.no{outline-color:var(--bad)}
+.mi i{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.mi u{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tbl{padding:14px 16px}.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.flt select{width:auto;flex:0 1 190px}.flt input{flex:0 1 360px;width:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{border-bottom:2px solid var(--ink);font-weight:700}
+tbody tr[data-trip]{cursor:pointer}tbody tr[data-trip]:hover{background:var(--zone)}
+.st{padding:1px 8px;border-radius:4px;background:var(--zone);white-space:nowrap}.st.x{background:var(--badbg);color:var(--bad)}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:7em 1fr}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+<main id="cal" tabindex="-1"></main>
+<style>
+#an,#sv{flex:1;overflow:auto;padding:20px max(16px,calc(50vw - 640px)) 40px}
+.kp{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kp div{background:var(--bg);padding:14px 16px}.kp b{display:block;font-size:34px;line-height:1.15;font-weight:700}.kp span{display:block}.kp small{font-size:13px;color:var(--mute)}.kp .hi{background:var(--blue);color:#fff}.kp .hi small{color:#e3e9ff}
+.out4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.out4 button{border:0;border-radius:14px;padding:0;overflow:hidden;text-align:start;white-space:normal;background:var(--c);color:var(--on);display:flex;flex-direction:column}.out4 b{font-size:40px;line-height:1.1;display:block;padding:12px 16px 0}.out4 strong{padding:0 16px 14px;font-size:17px}.out4 small{font-size:14px;background:#0000002b;padding:6px 16px;width:100%;margin-top:auto}.out4 button:hover{filter:brightness(1.07)}
+.sub{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:16px}.sub .seg button{min-height:42px;padding-inline:22px;font-size:16px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 18px minmax(0,1fr);gap:4px}.pipe button{border:0;border-radius:4px;background:var(--c);color:var(--on);text-align:start;padding:14px 16px;white-space:normal;line-height:1.3;position:relative}.pipe button:first-child{border-start-start-radius:16px;border-end-start-radius:16px}.pipe button:nth-child(5){border-start-end-radius:16px;border-end-end-radius:16px}.pipe button:last-child{border-radius:16px}
+.pipe b{display:block;font-size:42px;line-height:1.1}.pipe strong{font-size:16px;font-weight:700}.pipe [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink);z-index:1}.pipe button:hover{filter:brightness(1.08)}
+.k-un{--c:#5b6480;--on:#fff}.k-draft{--c:#f5b800;--on:#1c1400}.k-ok{--c:#1f54dd;--on:#fff}.k-run{--c:#00b894;--on:#00140f}.k-done{--c:#0a6b45;--on:#fff}.k-miss{--c:#c4210b;--on:#fff}
+.stg{display:inline-block;background:var(--c);color:var(--on);border-radius:20px;padding:1px 12px;white-space:nowrap;font-weight:500}
+.duo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px 32px;margin:26px 0 30px}.duo h2,.trk h2{font-size:20px;margin:0 0 10px;line-height:1.3}
+.tl{min-width:560px}.tl .r{display:grid;grid-template-columns:92px 1fr;align-items:stretch;border-top:1px solid var(--line)}.tl .r>span{padding:10px 0;font-weight:500}.tl .l{position:relative;min-height:46px;background-image:repeating-linear-gradient(to left,var(--line) 0 1px,transparent 1px calc(100%/var(--n)))}
+.tl .h{color:var(--mute);font-size:13px;height:24px;position:relative;margin-inline-start:92px}.tl .h span{position:absolute;transform:translateX(50%);white-space:nowrap}[dir=ltr] .tl .h span{transform:translateX(-50%)}
+.tl button{position:absolute;min-height:0;padding:2px 8px;border:0;border-radius:8px;background:var(--c);color:var(--on);overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.35;text-align:start}.tl button.dr{background:var(--t);color:var(--ink);outline:1.5px dashed var(--c);outline-offset:-2px}.tl button.dn{opacity:.55}.tl .nl{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);z-index:2;pointer-events:none}
+.att .row b{display:block}.trk .flt{margin-bottom:6px}.trk tr[data-order]{cursor:pointer}.trk tr[data-order]:hover{background:var(--zone)}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe>i{display:none}.pipe button,.pipe button:first-child,.pipe button:nth-child(5),.pipe button:last-child{border-radius:12px}.pipe button{padding:10px 12px}.pipe b{font-size:30px}}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}.g3 section{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.g3 h2{margin:0;font-size:17px;padding:10px 16px;background:var(--zone)}.g3 .sc{overflow:auto;max-height:250px;padding:0 16px 8px}.g3 th,.g3 td{padding:8px 4px}.g3 th{position:sticky;top:0;background:var(--bg);border-bottom-width:1px}.g3 p{margin:12px 0}.g3 td.n,.g3 .who2{white-space:nowrap}
+@media(max-width:1000px){.g3{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){.out4{grid-template-columns:repeat(2,1fr)}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;margin-top:30px}.g2 .w{grid-column:1/-1}
+.g2 h2{font-size:19px;margin:0 0 10px;line-height:1.3}
+.cols{display:flex;gap:2px;height:190px;align-items:stretch;border-bottom:1px solid var(--mute)}
+.cols>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}.cols>div:hover{background:var(--zone)}.cols i{display:block;width:min(100%,30px);background:var(--c)}.cols i:first-of-type{border-radius:4px 4px 0 0}.cols b{font-size:13px;font-weight:500}
+.xl{display:flex;gap:2px;font-size:13px;color:var(--mute);margin-top:4px}.xl span{flex:1;text-align:center;white-space:nowrap;overflow:visible;width:0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px}
+.hb{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr) auto;gap:9px 12px;align-items:center}.hb .t{height:18px;display:flex;gap:2px}.hb .t i{height:100%;background:var(--c,var(--blue));border-radius:0 4px 4px 0}[dir=rtl] .hb .t i{border-radius:4px 0 0 4px}.hb .t i.lo{background:light-dark(#9fb4f7,#5468b8)}
+#tip{position:fixed;z-index:70;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 11px;font-size:14px;max-width:260px;white-space:pre-line}
+@media(max-width:1000px){.kp{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.kp{grid-template-columns:repeat(2,1fr)}.kp b{font-size:27px}.g2{grid-template-columns:minmax(0,1fr)}}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.pick button{background:var(--t);border:2px solid transparent;border-radius:22px;padding-inline:18px;min-height:44px}.pick [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}
+.hero{background:var(--c);color:var(--on);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}.hero h2{margin:0;font-size:34px;line-height:1.15}.hero p{margin:0;font-size:17px;font-weight:500}
+.wkd{display:grid;grid-template-columns:44px repeat(7,1fr) 44px;gap:5px;margin:14px 0}.wkd button{padding:5px 0;min-height:58px;line-height:1.35;font-size:14px}.wkd button b{display:block;font-size:17px}.wkd [aria-pressed=true]{background:var(--ink);color:var(--bg)}.wkd small{font-size:13px;display:block;min-height:19px}.wkd .off{opacity:.6}
+.job{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line)}.job time{font-size:29px;font-weight:700;line-height:1.15;display:block}.job.done{opacity:.6}.job h3{margin:0 0 4px;font-size:19px}.job.now{background:var(--t);border-radius:14px;padding-inline:16px;border:0}
+.job ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}.job li{background:var(--zone);border-radius:10px;padding:8px 12px}.job.now li{background:var(--bg)}.tag{display:inline-block;background:var(--c);color:var(--on);border-radius:20px;padding:1px 12px;font-weight:700;font-size:14px;margin-top:5px}
+@media(max-width:560px){.wkd{grid-template-columns:30px repeat(7,1fr) 30px;gap:3px}.wkd button{font-size:13px}.job{grid-template-columns:92px minmax(0,1fr);gap:4px 12px}.job time{font-size:22px}.hero h2{font-size:28px}}
+</style>
+<style>
+#ad{flex:1;overflow:auto;padding:24px max(16px,calc(50vw - 560px)) 40px}
+#ad .two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px}#ad h2{font-size:26px;line-height:1.2;margin:0 0 16px}#ad h3{font-size:18px;margin:0 0 8px}
+#ad .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}#ad .side{background:var(--zone);border-radius:16px;padding:18px 20px;align-self:start}#ad .side p{margin:0 0 12px}
+@media(max-width:820px){#ad .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.sh{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}.sh h2{margin:0;font-size:32px;line-height:1.15}.sh p{margin:4px 0 0}.pick{margin:0}.pick .all{--c:var(--ink);--on:var(--bg);--t:var(--zone)}
+#sv .wkd{grid-template-columns:repeat(7,minmax(0,1fr));margin:16px 0 6px}.wkd i{display:flex;gap:3px;justify-content:center;min-height:9px;margin-top:2px;flex-wrap:wrap}.wkd u{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.dy{padding-top:22px}.dy>h2{font-size:20px;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}.dy.t0>h2{font-size:26px;border-color:var(--ink)}.dy h2 .m{font-weight:400;font-size:16px;margin-inline-start:8px}
+.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}.jb{border-radius:16px;background:var(--t);overflow:hidden}.jb.done{opacity:.6}.jb header{background:var(--c);color:var(--on);padding:9px 16px;display:flex;align-items:baseline;gap:8px}.jb time{font-size:25px;font-weight:700;line-height:1.2}.jb header b{margin-inline-start:auto;font-size:18px}.jb>div{padding:11px 16px 15px}.jb h3{margin:0;font-size:17px}.jb p{margin:5px 0 0}.jb .tag{float:inline-end;margin:0}.jb ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}.jb li{background:var(--bg);border-radius:10px;padding:7px 11px}
+#fa .g2 td.n{white-space:nowrap}.fnd h2{font-size:26px;margin:0 0 12px}.fnd>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:12px}.fnd article{background:var(--zone);border-radius:14px;padding:14px 18px}.fnd h3{margin:0 0 4px;font-size:18px;line-height:1.35}.fnd h3::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-inline-end:8px}.fnd p{margin:0}
+.heat{display:grid;gap:3px;align-items:center}.heat b{height:42px;display:grid;place-items:center;border-radius:6px;font-weight:500}.heat .m{text-align:center;font-size:13px}td.up{color:var(--ok);font-weight:500}td.dn,span.dn{color:var(--bad);font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+@media(max-width:560px){#sv .wkd{gap:3px}.sh h2{font-size:26px}}
+</style>
+<style>
+#whp{flex:1;overflow:auto;padding:20px max(16px,calc(50vw - 640px)) 40px}.stps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 10px}.stp{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:7px;align-content:space-between}.stp span{font-size:14px}.stp b{font-size:23px;line-height:1.3}.stp .main{min-height:52px;font-size:17px;padding-inline:6px}.stp.ok{box-shadow:inset 0 0 0 2px var(--ok)}
+@media(min-width:721px) and (max-width:1640px){.many #me{display:none}.many .top .acts .ic{display:block}.many .top .acts button span{display:none}.many .top .acts button{padding:0;width:42px;display:grid;place-items:center}.many .top{gap:8px 11px}.many .top #pages button{padding-inline:11px}}@media(max-width:720px){.many .top h1{font-size:14px}}
+#tv{flex:1;min-height:0;color-scheme:dark;background:#0a1230;color:#fff;display:flex;flex-direction:column;overflow:hidden}#tv>header{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:12px 22px;border-bottom:2px solid #d8a95c}#tv>header>div:first-child{display:flex;gap:18px;align-items:baseline}#tvc{font-size:clamp(28px,3.4vw,62px);line-height:1.1}#tv>header span,#tv .tot{font-size:clamp(17px,1.7vw,32px)}#tv .tot{margin-inline-start:auto}#tv .tot b{font-size:1.5em;color:#f0bd6d;margin-inline-start:6px}#tv>header button{background:none;border-color:#ffffff66;color:#fff}#tv:fullscreen>header button{opacity:.35}
+.tvg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:.6em;padding:.6em}.tvg section{display:flex;flex-direction:column;min-height:0;background:#121d45;border-radius:.6em;overflow:hidden}.tvg h2{margin:0;background:var(--c);color:var(--on);padding:.25em .6em;font-size:1.5em;line-height:1.3;display:flex;justify-content:space-between;align-items:center}.tvg h2 b{font-size:1.35em;line-height:1.1}.tvg section>div{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:.5em;display:grid;gap:.5em;align-content:start}
+.tvg article{background:#1d2b5e;border-radius:.5em;padding:.5em .7em;display:grid;line-height:1.35;grid-template-columns:auto 1fr;column-gap:.6em;align-items:baseline}.tvg article>*{grid-column:1/-1}.tvg time{grid-column:1;font-size:1.75em;font-weight:700;line-height:1.15;white-space:nowrap}.tvg article i{white-space:nowrap;font-style:normal;color:#c3d2f3}.tvg article b{font-size:1.15em}.tvg article span{color:#d5def5}.tvg em{font-style:normal;font-weight:700;color:#f0bd6d}.tvg .on{background:#fff;color:#0a1230}.tvg .on i,.tvg .on span{color:#333e63}.tvg .on em{color:#b3261e}.tvg .fin{opacity:.5}.tvg p{margin:.6em;color:#a9b8e0;font-size:1.1em}
+@media(max-width:720px){#tv{overflow:visible;flex:1 0 auto}#whp{overflow:visible;flex:none}.tvg{grid-template-columns:minmax(0,1fr)}.tvg section>div{overflow:visible}.top #pages{overflow-x:auto}.top #pages button{flex:1 0 58px!important}}
+</style>
+<section id="tv" hidden></section><section id="whp" hidden></section><section id="ad" hidden></section><section id="an" hidden></section><section id="sv" hidden></section><div id="tip" hidden></div>
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(500px,100vw);max-width:none;height:100%;max-height:none;margin:0;margin-inline-start:auto;overflow:hidden}
+dialog::backdrop{background:#0a0d1880}
+.dlg{height:100%;display:flex;flex-direction:column}
+.dlg>header{background:#0c1f4f;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.dlg h2{margin:0;font-size:20px}.dlg>header button{background:none;color:#fff;border-color:#ffffff66}
+.dlg>div{flex:1;overflow:auto;padding:16px}.dlg>footer{border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.dlg>footer .risk{margin-inline-start:auto}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f label{display:block;font-weight:500}.f .w{grid-column:1/-1}.f label>*{margin-top:3px}
+.dlg h3{font-size:16px;margin:20px 0 8px}
+.msgs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:5px}.msgs li{padding:7px 11px;border-radius:9px;background:var(--warnbg);color:var(--warn)}.msgs .e{background:var(--badbg);color:var(--bad);font-weight:500}.msgs .k{background:var(--zone);color:var(--ok)}
+.row{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.row>div{flex:1}.row button{min-height:36px;padding:4px 10px}
+.row label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chk{display:flex;flex-wrap:wrap;gap:8px 16px}.chk label{display:flex;gap:6px;align-items:center}
+#toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:min(620px,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:7px;z-index:60;display:flex;gap:14px;align-items:center}
+#toast.e{background:#b51d08;color:#fff}#toast button{background:none;color:inherit;border-color:currentColor;min-height:34px}
+</style>
+<style>
+@media(max-width:720px){
+.top{flex-wrap:nowrap;padding:8px 12px;position:sticky;top:0;z-index:20}.top h1{font-size:18px;white-space:nowrap}.top .acts .ic{display:block}.top .acts span{display:none}.top .acts button{padding:0;width:44px;min-height:42px;display:grid;place-items:center}
+.top #pages{position:fixed;z-index:30;inset:auto 0 0;max-width:none;border-radius:0;background:#0c1f4f;border-top:2px solid #d8a95c;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:0}.top #pages button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;min-height:52px;font-size:12px;border-radius:10px;color:#c3d2f3}.top #pages .ic{display:block}.top #pages .lg2{display:none}.top #pages .sh2{display:block}.top #pages [aria-pressed=true]{background:#1f54dd;color:#fff}
+body{padding-bottom:70px}body.solo{padding-bottom:0}#toast{bottom:84px}.bar{gap:7px 8px}.bar .seg{flex:1 1 100%}.bar .end .seg{flex:none}.nav{flex:1 0 max-content}.bar .end{flex:1 1 auto}#nav b{font-size:14px}.day1 #nav b{display:none}#one input{width:150px}.end{margin-inline-start:0}
+#an,#sv,#ad{overflow:visible;flex:none;padding-top:16px}.dy{scroll-margin-top:64px}.g2{gap:26px}#cal{max-height:none;min-height:0;overflow:auto;max-height:78vh}.dlg>footer{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.dlg>footer button{flex:1 1 auto}.f{gap:10px}
+}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form class="dlg" id="df" novalidate><header><h2 id="dt"></h2><button type="button" id="dx" data-ar="إغلاق" data-en="Close"></button></header><div id="db"></div><footer id="dfoot"></footer></form></dialog>
+<div id="fly" hidden></div><div id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const LINK=window.claude?.signIn?location.origin+location.pathname:'https://claude.ai/artifact/HMWHK9mUF5x4aZHQuDKAvC';
+let lang='ar';const L=(a,e)=>lang==='ar'?a:e;
+const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+/* ---------- defaults & state ---------- */
+const eight=(p,a,e)=>[1,2,3,4,5,6,7,8].map(i=>({id:p+i,name:a+' '+i,en:e+' '+i,on:true}));
+const DEF={start:510,end:870,slot:30,maxWorkers:40,closed:[5],holidays:[],policy:'block',supPolicy:'block',
+ dinas:eight('d','دينا','Dina'),drivers:eight('v','سائق','Driver'),
+ supervisors:[['رملان','Ramlan'],['شفران','Shafran'],['سهران','Sahran'],['عصفور','Asfour'],['شكيب','Shakib']].map(([name,en],i)=>({id:'s'+(i+1),name,en,on:true})),
+ cats:[{id:'move',name:'نقل',en:'Transport'},{id:'event',name:'فعاليات',en:'Events'},{id:'other',name:'أخرى',en:'Other'}]};
+const LIM={dinas:8,drivers:8,supervisors:5,cats:8};
+const KIND={dinas:'dina',drivers:'driver',supervisors:'sup'};
+const kl=k=>({dinas:L('الدينا','Dina'),drivers:L('السائق','Driver'),supervisors:L('المشرف','Supervisor')})[k];
+const kp=k=>({dinas:L('الدينا','Dinas'),drivers:L('السائقون','Drivers'),supervisors:L('المشرفون','Supervisors'),cats:L('أنواع العمليات','Operation types')})[k];
+const pri=()=>[L('عاجل','Urgent'),L('مرتفع','High'),L('عادي','Normal')];
+const stat=()=>({draft:L('مسودة','Draft'),ok:L('معتمدة','Approved'),run:L('قيد التنفيذ','In progress'),done:L('مكتملة','Completed')});
+const dn=i=>(lang==='ar'?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])[i];
+const RANGES=()=>[['day',L('يوم','Day')],['week',L('أسبوع','Week')],['two',L('أسبوعان','2 weeks')],['m1',L('شهر','Month')],['m3',L('3 أشهر','3 months')],['m6',L('6 أشهر','6 months')],['m12',L('سنة','Year')],['custom',L('مدة محددة','Custom')]].filter(x=>role!=='mgr'||['day','week','m1','custom'].includes(x[0]));
+const PG={mgr:['an','perf'],disp:['board','an','sv','tv','wh','add','perf','deep'],sup:['sv','tv'],wh:['wh']},ROLES=()=>[['mgr',L('المدير','Manager')],['disp',L('المنسق (الديسباتشر)','Dispatcher')],['sup',L('المشرف','Supervisor')],['wh',L('أمين المستودع','Warehouse keeper')]];
+const PAGES=()=>[['board',L('الجدولة','Scheduling')],['an',L('متابعة الطلبات','Order follow-up')],['sv',role==='sup'?L('جدول الأسبوع','Week'):L('المشرفون','Supervisors')],['tv',L('شاشة اليوم','Today screen')],['wh',L('المستودع','Warehouse')],['add',L('إضافة طلب','New order')],['perf',role==='mgr'?L('التحليلات','Analytics'):L('المؤشرات','Indicators')],['deep',L('التحليل العميق','Deep analysis')]];
+const ICO={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',wh:'<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>',board:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',an:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',sv:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.5.8 3.5 3 3.5 5.5"/>',add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',perf:'<path d="M5 20v-7M12 20V5M19 20v-11"/>',deep:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 12l2-2 2 2 3-3"/>'},SHORT=()=>({tv:L('اليوم','Today'),wh:L('المستودع','Warehouse'),board:L('الجدولة','Schedule'),an:L('المتابعة','Follow-up'),sv:role==='sup'?L('الأسبوع','Week'):L('المشرفون','Teams'),add:L('طلب جديد','New'),perf:role==='mgr'?L('التحليلات','Analytics'):L('المؤشرات','KPIs'),deep:L('التحليل','Analysis')});
+const base={orders:new Map(),trips:new Map(),settings:new Map()},pend={orders:new Map(),trips:new Map(),settings:new Map()};
+let db=null,ready=false,dls=null,level=true,admin=true,role=null,writer=false,mode='follow',af={q:'',st:'',cat:'',sup:'',n:60},page='board',range='week',lay='cal',from='',to='',cur=new Date(),selDay=null,svId='',hist=[],drag=null,dirty=false,dlg=null,flt={sup:'',st:'',q:''};
+/* ---------- dates ---------- */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const days=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+const sat=d=>add(d,-((d.getDay()+1)%7));
+const fc={};const fmt=(d,o)=>{const k=lang+JSON.stringify(o);return(fc[k]??=new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',o)).format(d)};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const ck=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0'),ap=m=>m%1440<720?L('ص','AM'):L('م','PM');
+const t12=m=>ck(m)+' '+ap(m),rg=(a,b)=>ap(a)===ap(b)?ck(a)+' – '+t12(b):t12(a)+' – '+t12(b);
+const mh=s=>{const[a,b]=(s||'').split(':').map(Number);return isNaN(a)||isNaN(b)?NaN:a*60+b};
+const du=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return[h&&h+L(' س',' h'),(r||!h)&&r+L(' د',' min')].filter(Boolean).join(' ')};
+const wk=n=>lang!=='ar'?n+(n===1?' worker':' workers'):n===1?'عامل واحد':n===2?'عاملان':n+(n>=3&&n<=10?' عمال':' عاملًا');
+const dl=s=>dn(pd(s).getDay())+' '+fmt(pd(s),{day:'numeric',month:'long'});
+const dd=n=>n===0?'اليوم':n===1?'يوم':n===2?'يومين':n<=10?n+' أيام':n+' يومًا';
+const nm=x=>x?(lang==='en'&&x.en||x.name):'';
+function span(){
+ if(range==='day')return[cur,cur];if(range==='week')return[sat(cur),add(sat(cur),6)];if(range==='two')return[sat(cur),add(sat(cur),13)];
+ if(range==='custom'){let a=from?pd(from):sat(cur),b=to?pd(to):add(a,30);if(b<a)[a,b]=[b,a];if(days(a,b)>730)b=add(a,730);return[a,b]}
+ const n=+range.slice(1);return[new Date(cur.getFullYear(),cur.getMonth(),1),new Date(cur.getFullYear(),cur.getMonth()+n,0)]}
+/* ---------- store ---------- */
+const all=c=>{const m=new Map(base[c]);for(const[k,v]of pend[c])v.d===null?m.delete(k):m.set(k,v.d);return m};
+let O=new Map(),T=new Map(),S=DEF,where=new Map(),dup=new Map(),byD={};
+const sync=()=>{O=all('orders');T=all('trips');S={...DEF,...(all('settings').get('main')||{})};where=new Map();dup=new Map();byD={};
+ for(const t of T.values()){(byD[t.date]??=[]).push(t);for(const o of t.orderIds)where.has(o)?dup.set(o,1):where.set(o,t.id)}
+ for(const k in byD)byD[k].sort((a,b)=>a.start-b.start)};
+const norm=(c,id,d)=>c==='orders'?{...d,id,no:String(d.no??''),dur:+d.dur||60,workers:+d.workers||0,pri:+d.pri||0}:c==='trips'?{...d,id,no:+d.no||0,date:String(d.date||''),start:+d.start||0,end:+d.end||0,workers:+d.workers||0,orderIds:Array.isArray(d.orderIds)?d.orderIds:[],status:stat()[d.status]?d.status:'draft'}:d;
+const catOf=o=>S.cats.some(c=>c.id===o.cat)?o.cat:/فعالي|event/i.test(o.type||'')&&S.cats.some(c=>c.id==='event')?'event':S.cats[0]?.id;
+const unsched=()=>[...O.values()].filter(o=>!where.has(o.id)).sort((a,b)=>a.pri-b.pri||String(a.date).localeCompare(b.date)||a.no.localeCompare(b.no,undefined,{numeric:true}));
+let q=Promise.resolve();
+function commit(ops,msg,noHist){
+ if(!writer&&!(level&&role==='wh'))return false;
+ if(!ready){toast(L('لم تُحمَّل البيانات بعد، انتظر لحظة ثم أعد المحاولة.','Data is still loading. Wait a moment and try again.'),1);return false}
+ const marks=ops.map(o=>{const k={d:o.b};pend[o.c].set(o.id,k);return k});
+ if(!noHist){hist.push(ops);if(hist.length>40)hist.shift()}
+ sync();render();if(msg)toast(msg,0,!noHist);
+ q=q.then(async()=>{const one=async(o,i)=>{
+   if(db){const r=db.doc(o.c+'/'+o.id);
+    if(o.b===null)await r.delete();else if(!o.a)await r.set(o.b);
+    else{const p={};for(const k in o.b)if(JSON.stringify(o.b[k])!==JSON.stringify(o.a[k]))p[k]=o.b[k];if(Object.keys(p).length)await r.update(p)}}
+   o.b===null?base[o.c].delete(o.id):base[o.c].set(o.id,{...(base[o.c].get(o.id)||{}),...o.b});if(pend[o.c].get(o.id)===marks[i])pend[o.c].delete(o.id)};
+  try{for(let i=0;i<ops.length;i+=5)await Promise.all(ops.slice(i,i+5).map((o,j)=>one(o,i+j)))}
+  catch(e){hist=hist.filter(h=>h!==ops);for(const[j,x]of ops.entries())if(pend[x.c].get(x.id)===marks[j])pend[x.c].delete(x.id);sync();render();
+   toast(e?.code==='quota_exceeded'?L('امتلأت مساحة التخزين ولم يُحفظ التعديل كاملًا.','Storage is full. The change was not fully saved.'):e?.code==='invalid_argument'?L('لم يُحفظ: ليست لديك صلاحية التعديل، أو حذف شخص آخر هذا العنصر.','Not saved: you cannot edit, or someone else deleted this item.'):L('تعذر الحفظ. تحقق من الاتصال وأعد المحاولة.','Could not save. Check your connection and try again.'),1);return}
+  sync()});
+ return true}
+$('undo').onclick=()=>{const h=hist.pop();if(h)commit(h.map(o=>({c:o.c,id:o.id,a:o.b,b:o.a})).reverse(),L('تم التراجع.','Undone.'),1)};
+/* ---------- rules ---------- */
+const isClosed=s=>S.closed.includes(pd(s).getDay())||S.holidays.includes(s);
+const lap=(a,b)=>a.date===b.date&&a.start<b.end&&b.start<a.end;
+const sum=t=>t.orderIds.reduce((n,i)=>n+(O.get(i)?.dur||0),0);
+const need=ids=>Math.max(0,...ids.map(i=>O.get(i)?.workers||0));
+function peak(list,f,a=0,b=1440){let m=0;for(const x of list){const p=Math.max(x.start,a);if(p>=b||x.end<=p)continue;m=Math.max(m,list.reduce((n,t)=>n+(t.start<=p&&t.end>p?f(t):0),0))}return m}
+const live=k=>S[k].filter(x=>x.on!==false);
+const name=(k,id)=>nm(S[k].find(x=>x.id===id));
+function check(t,m){
+ const E=[],W=[],soft=S.policy==='warn'?W:E,ss=S.policy==='warn'||S.supPolicy==='warn'?W:E;
+ const pool=m?[...m.values()]:byD[t.date]||[],oth=pool.filter(x=>x.id!==t.id&&lap(x,t)),set=[...oth,t];
+ if(!t.date||isNaN(t.start)||isNaN(t.end)){E.push(L('أدخل التاريخ ووقت البداية والنهاية.','Enter the date, start and end time.'));return{E,W}}
+ if(isClosed(t.date))E.push(pd(t.date).getDay()===5?L('يوم الجمعة إجازة ولا يقبل الجدولة.','Friday is a day off and cannot be scheduled.'):L('هذا اليوم مغلق ولا يقبل الجدولة.','This day is closed and cannot be scheduled.'));
+ if(t.end<=t.start)E.push(L('وقت النهاية يجب أن يكون بعد وقت البداية.','The end time must be after the start time.'));
+ else{
+ if(t.start<S.start||t.end>S.end)E.push(L(`الرحلة خارج أوقات الدوام (${rg(S.start,S.end)}).`,`The trip is outside working hours (${rg(S.start,S.end)}).`));
+ const n=sum(t);if(n>t.end-t.start)W.push(L(`مدة الرحلة ${du(t.end-t.start)} أقصر من المدة المتوقعة لطلباتها (${du(n)}).`,`The trip is ${du(t.end-t.start)}, shorter than its orders' expected time (${du(n)}).`));
+ const w=peak(set,x=>x.workers,t.start,t.end);
+ if(w>S.maxWorkers)soft.push(L(`لا يمكن اعتماد الجدولة؛ تم تجاوز الحد الأقصى للعمالة المتاحة في هذه الفترة (المطلوب ${w} من ${S.maxWorkers}).`,`Cannot schedule: this period needs ${w} workers and the limit is ${S.maxWorkers}.`));
+ for(const k in KIND){const f=KIND[k],l=kl(k),out=k==='supervisors'?ss:soft;
+  if(t[f]){const c=oth.find(x=>x[f]===t[f]);if(c)out.push(L(`${l} «${name(k,t[f])}» مرتبط برحلة ${c.no} من ${t12(c.start)} إلى ${t12(c.end)}.`,`${l} “${name(k,t[f])}” is on trip ${c.no}, ${rg(c.start,c.end)}.`));
+   const r=S[k].find(x=>x.id===t[f]);if(!r||r.on===false)out.push(L(`${l} «${nm(r)||'محذوف'}» غير متاح.`,`${l} “${nm(r)||'deleted'}” is not available.`))}
+  const cc=peak(set,()=>1,t.start,t.end),mx=live(k).length;
+  if(cc>mx)out.push(L(`الرحلات المتزامنة ${cc}، والمتاح من ${kp(k)}: ${mx}.`,`${cc} trips at once, but ${kp(k).toLowerCase()} available: ${mx}.`))}
+ }
+ for(const i of t.orderIds){const c=m?pool.find(x=>x.id!==t.id&&x.orderIds.includes(i)):dup.has(i)?[...T.values()].find(x=>x.id!==t.id&&x.orderIds.includes(i)):null;if(c)E.push(L(`الطلب ${O.get(i)?.no||''} مجدول أيضًا في رحلة ${c.no}.`,`Order ${O.get(i)?.no||''} is also on trip ${c.no}.`))}
+ if(t.arrAt!=null&&t.loadAt!=null&&t.loadAt<t.arrAt)E.push(L('وقت انتهاء التحميل قبل وقت الوصول إلى المستودع.','Loading ends before the trip reached the warehouse.'));
+ const nd=need(t.orderIds);if(t.workers<nd)W.push(L(`عدد العمال ${t.workers} أقل من احتياج الطلبات (${nd}).`,`${t.workers} workers is fewer than the orders need (${nd}).`));
+ if(t.date<iso(new Date())&&t.status==='draft')W.push(L('تاريخ الرحلة مضى.','The trip date has passed.'));
+ return{E,W}}
+const missing=t=>[!t.dina&&kl('dinas'),!t.driver&&kl('drivers'),!t.sup&&kl('supervisors'),!t.workers&&L('عدد العمال','Workers'),!t.orderIds.length&&L('الطلبات','Orders')].filter(Boolean);
+const TOL=30,nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+/* how a trip ended against its approved time */
+const res=t=>t.status==='done'?(t.aEnd==null?'':t.aEnd>t.end+TOL?'late':t.aEnd<t.end-TOL?'early':'time'):(t.date<iso(new Date())||t.date===iso(new Date())&&t.end<=nowM()&&t.status!=='run')?'miss':'';
+const RES=()=>({miss:L('فائتة','Missed'),early:L('انتهت مبكرًا','Finished early'),late:L('انتهت متأخرة','Finished late'),time:L('في وقتها','On time')});
+const and=a=>a.join(L('، ',', '));
+const nextNo=()=>Math.max(0,...[...T.values()].map(t=>t.no))+1;
+const free=(k,t)=>{const f=KIND[k],busy=new Set((byD[t.date]||[]).filter(x=>x.id!==t.id&&lap(x,t)).map(x=>x[f]));return live(k).find(x=>!busy.has(x.id))?.id||''};
+function withOrder(oid,target){
+ const src=T.get(where.get(oid)),ops=[],m=new Map(T);
+ if(src&&src.id===target?.id)return{none:1};
+ const lock=n=>L(`رحلة ${n} مكتملة ولا تُعدَّل طلباتها.`,`Trip ${n} is completed and its orders are locked.`);
+ if(src?.status==='done')return{err:lock(src.no)};
+ if(src){const ids=src.orderIds.filter(x=>x!==oid);if(ids.length){const b={...src,orderIds:ids};ops.push({c:'trips',id:src.id,a:src,b});m.set(src.id,b)}else{ops.push({c:'trips',id:src.id,a:src,b:null});m.delete(src.id)}}
+ if(target){if(target.status==='done')return{err:lock(target.no)};
+  const old=m.get(target.id),r=check(target,m);if(r.E.length)return{err:r.E[0]};
+  if(old&&['ok','run'].includes(old.status)&&missing(target).length)target.status='draft';
+  ops.push({c:'trips',id:target.id,a:old||null,b:target})}
+ return{ops,gone:src&&!m.has(src.id)?src.no:0}}
+/* joining keeps a trip's own length when it cannot grow */
+function joined(t,o){const x={...t,orderIds:[...t.orderIds,o.id],workers:Math.max(t.workers,o.workers)},len=t.end-t.start,s=sum(t);
+ const y={...x,end:Math.max(t.end,Math.min(S.end,s>len?t.end+o.dur:t.start+Math.max(len,s+o.dur)))};return check(y).E.length?x:y}
+const fresh=(o,date,start)=>({id:uid(),no:nextNo(),date,start,end:start+Math.min(o.dur,S.end-S.start),orderIds:[o.id],dina:'',driver:'',sup:'',workers:o.workers,status:'draft',notes:''});
+function joinTrip(oid,tid){const o=O.get(oid),t=T.get(tid);if(!o||!t)return;const x=joined(t,o),r=withOrder(oid,x);if(r.none)return;if(r.err)return toast(r.err,1);
+ commit(r.ops,L(`أضيف الطلب ${o.no} إلى رحلة ${t.no}`,`Order ${o.no} added to trip ${t.no}`)+(x.end>t.end?L(`، ومُدّدت نهايتها إلى ${t12(x.end)}.`,`, which now ends at ${t12(x.end)}.`):'.'))}
+function newTrip(oid,date,start){const o=O.get(oid);if(!o)return;const t=fresh(o,date,start),r=withOrder(oid,t);if(r.err)return toast(r.err,1);if(commit(r.ops,L(`أنشئت رحلة ${t.no}. أكمل بياناتها.`,`Trip ${t.no} created. Complete its details.`)))openTrip(t.id)}
+function firstFit(oid,date){const o=O.get(oid),len=Math.min(o.dur,S.end-S.start);let err;for(let s=S.start;s+len<=S.end;s+=S.slot){const r=withOrder(oid,fresh(o,date,s));if(!r.err)return{s};err??=r.err}return{err}}
+function release(oid){const o=O.get(oid),r=withOrder(oid,null);if(r.err)return toast(r.err,1);if(r.ops.length)commit(r.ops,L(`عاد الطلب ${o.no} إلى غير المجدولة`,`Order ${o.no} is unscheduled`)+(r.gone?L(`، وحُذفت رحلة ${r.gone} لخلوها من الطلبات.`,`, and trip ${r.gone} was removed because it had no orders left.`):'.'))}
+function moveTrip(t,b){if(t.date===b.date&&t.start===b.start&&t.end===b.end)return;const r=check(b);if(r.E.length)return toast(r.E[0],1);commit([{c:'trips',id:t.id,a:t,b}],L(`رحلة ${t.no}: ${dl(b.date)}، ${rg(b.start,b.end)} (${du(b.end-b.start)}).`,`Trip ${t.no}: ${dl(b.date)}, ${rg(b.start,b.end)} (${du(b.end-b.start)}).`))}
+/* ---------- render ---------- */
+const si=id=>{const i=S.supervisors.findIndex(x=>x.id===id);return's'+(i<0?0:i%5+1)},sc=t=>si(t.sup),dim=t=>flt.sup&&t.sup!==flt.sup?' dim':'';
+const RH=()=>innerHeight<760?34:42;
+let G=null;
+function words(){const h=document.documentElement;h.lang=lang;h.dir=L('rtl','ltr');document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[lang]);
+ $('q').placeholder=L('ابحث برقم أو وصف أو موقع','Search number or place');document.querySelectorAll('[data-lang]').forEach(e=>e.ariaPressed=String(e.dataset.lang===lang));$('cfg').ariaLabel=$('cfg').title=L('الإعدادات','Settings');$('out').ariaLabel=$('out').title=L('خروج','Sign out');$('l-eye').ariaLabel=L('إظهار كلمة المرور','Show password');gate();$('prev').textContent=L('›','‹');$('next').textContent=L('‹','›');$('prev').ariaLabel=L('السابق','Previous');$('next').ariaLabel=L('التالي','Next')}
+const seg=(id,l,v,k)=>$(id).innerHTML=l.map(([a,b])=>`<button data-${k}="${a}" aria-pressed="${a===v}">${b}</button>`).join('');
+function render(){
+ if(drag){dirty=true;return}dirty=false;
+ writer=level&&role==='disp';$('login').hidden=!!role;if(!role){gate();return}
+ const may=PG[role].filter(x=>x!=='add'||writer);if(!may.includes(page))page=may[0];if(!RANGES().some(x=>x[0]===range))range='week';mode={perf:'perf',deep:'deep'}[page]||'follow';const pg=page,isA=['an','perf','deep'].includes(pg),bd=pg==='board';$('newo').hidden=!writer;$('me').textContent=ROLES().find(x=>x[0]===role)[1];
+ $('pages').hidden=may.length<2;$('cfg').hidden=!writer;seg('pages',PAGES().filter(x=>may.includes(x[0])).map(([k,t])=>[k,`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${ICO[k]}</svg><span class="lg2">${t}</span><span class="sh2">${SHORT()[k]}</span>`]),pg,'pg');document.body.classList.toggle('solo',may.length<2);document.body.classList.toggle('many',may.length>5);$('bar').classList.toggle('day1',range==='day');
+ $('bar').hidden=['sv','add','tv','wh'].includes(pg);$('tv').hidden=pg!=='tv';$('whp').hidden=pg!=='wh';$('ad').hidden=pg!=='add';$('tray').hidden=$('cap').hidden=$('cal').hidden=!bd;$('an').hidden=!isA;$('sv').hidden=pg!=='sv';$('lays').hidden=$('undo').hidden=!bd;
+ seg('ranges',RANGES(),range,'rg');seg('lays',[['cal',L('تقويم','Calendar')],['table',L('جدول','Table')]],lay,'ly');
+ $('undo').disabled=!hist.length;$('csv').hidden=!dls;
+ const[a,b]=span();$('one').hidden=range!=='day';if(document.activeElement!==$('oned'))$('oned').value=iso(cur);$('cus').hidden=range!=='custom';$('nav').hidden=range==='custom';
+ if(range==='custom')for(const[i,d]of[['from',a],['to',b]])if(document.activeElement!==$(i))$(i).value=iso(d);
+ $('range').textContent=range==='day'?dl(iso(cur)):/^m/.test(range)?(range==='m1'?fmt(a,{month:'long',year:'numeric'}):fmt(a,{month:'short',year:'numeric'})+' – '+fmt(b,{month:'short',year:'numeric'})):fmt(a,{day:'numeric',month:'short'})+' – '+fmt(range==='week'?add(b,-1):b,{day:'numeric',month:'short',year:'numeric'});
+ if(!$('note').dataset.lock&&!level&&(role==='disp'||role==='wh')){$('note').hidden=false;$('note').textContent=L('حسابك في المشاركة للمشاهدة فقط، فلا يمكنك التعديل. اطلب من مالك المنصة رفع مستواك.','Your sharing level is view only, so you cannot edit. Ask the owner to raise it.')}
+ else if(!$('note').dataset.lock){const demo=writer&&[...O.values(),...T.values()].some(x=>x.demo);$('note').hidden=!demo;if(demo)$('note').innerHTML=L('المعروض يتضمن أمثلة تجريبية.','Sample data is included.')+` <button type="button" data-a="undemo">${L('حذف الأمثلة','Remove samples')}</button>`}
+ if(pg==='sv')return sup($('sv'));if(pg==='tv')return today($('tv'));if(pg==='wh')return store($('whp'));if(pg==='add')return addPage($('ad'));if(isA)return manager($('an'),a,b);
+ tray();cap();
+ const c=$('cal'),st=c.scrollTop,sl=c.scrollLeft,n=days(a,b)+1;
+ if(lay==='table')table(c,a,b);else if(n<=7)week(c,a,n);else if(n>100)year(c,a,b);else months(c,a,b,n);
+ c.scrollTop=st;c.scrollLeft=sl}
+function tray(){
+ const s=$('q').value.trim().toLowerCase(),un=unsched(),hit=o=>!s||[o.no,o.desc,o.loc,o.type,name('cats',catOf(o))].join(' ').toLowerCase().includes(dig(s)),l=un.filter(hit);if(s)l.push(...[...O.values()].filter(o=>where.has(o.id)&&hit(o)).slice(0,20));const tr=o=>T.get(where.get(o.id));
+ $('cnt').textContent=`(${un.length})`;
+ $('list').innerHTML=l.map(o=>`<button type="button" class="ord" data-order="${esc(o.id)}"><span class="h"><b class="n">${esc(o.no)}</b><em class="pr p${o.pri}">${pri()[o.pri]||''}</em></span><span>${esc(o.desc||L('بلا وصف','No description'))}</span><span class="m">${esc(and([name('cats',catOf(o)),o.loc].filter(Boolean)))}</span><span class="m">${tr(o)?esc(L('رحلة ','Trip ')+tr(o).no+L('، ',', ')+dl(tr(o).date)):du(o.dur)+L('، ',', ')+wk(o.workers)}</span></button>`).join('')||
+ `<div class="void">${!ready?`<p>${L('جارٍ تحميل البيانات…','Loading…')}</p>`:!O.size?`<p>${L('لا توجد طلبات بعد. أضف طلبك الأول من «طلب جديد»، أو جرّب المنصة بأمثلة تحذفها لاحقًا بضغطة.','No orders yet. Add your first with New order, or try the platform with samples you can remove in one click.')}</p><button type="button" data-a="demo">${L('تحميل أمثلة','Load samples')}</button>`:s?`<p>${L('لا يوجد طلب مطابق.','No matching order.')}</p>`:`<p>${L('كل الطلبات مجدولة.','All orders are scheduled.')}</p>`}</div>`}
+function cap(){
+ const d=range==='day'?iso(cur):selDay||iso(new Date()),l=byD[d]||[],n=peak(l,()=>1);
+ const m=[[L('العمال','Workers'),peak(l,t=>t.workers),S.maxWorkers],...['dinas','drivers','supervisors'].map(k=>[kp(k),n,live(k).length])];
+ $('cap').innerHTML=`<h2>${esc(dl(d))}</h2>`+(isClosed(d)?`<span class="m">${L('يوم إجازة / مغلق','Day off / closed')}</span>`:m.map(([n,a,b])=>`<div class="meter${a>=b?' full':''}"><span>${n}</span><b class="n"><bdi>${a}/${b}</bdi></b><i style="--w:${b?Math.min(100,a/b*100):100}%"></i></div>`).join(''))+
+ `<div class="who" role="group" aria-label="${L('تصفية حسب المشرف','Filter by supervisor')}">${S.supervisors.map(x=>`<button type="button" class="${si(x.id)}" data-fs="${esc(x.id)}" aria-pressed="${flt.sup===x.id}">${esc(nm(x))}</button>`).join('')}</div>`}
+function lanes(l){l=[...l].sort((a,b)=>a.start-b.start||b.end-a.end);const out=[];let grp=[],end=-1;const flush=()=>{const n=Math.max(0,...grp.map(x=>x.i))+1;grp.forEach(x=>{x.n=n;out.push(x)});grp=[]};
+ for(const t of l){if(t.start>=end){flush();end=-1}const used=new Set(grp.filter(x=>x.t.end>t.start).map(x=>x.i));let i=0;while(used.has(i))i++;grp.push({t,i});end=Math.max(end,t.end)}flush();return out}
+const seen=d=>(byD[d]||[]).filter(t=>!dim(t));
+function week(c,a,n){
+ const D=Array.from({length:n},(_,i)=>iso(add(a,i))),W=D.flatMap(seen);
+ const lo=Math.min(S.start,...W.map(t=>t.start)),g0=S.start-Math.ceil((S.start-lo)/S.slot)*S.slot,g1=Math.max(S.end,...W.map(t=>t.end));
+ const rh=RH(),px=rh/S.slot,H=(g1-g0)*px;G={g0,g1,px};
+ const A=D.map(d=>lanes(seen(d))),tod=iso(new Date()),now=new Date(),mn=now.getHours()*60+now.getMinutes();
+ const ws=D.map((d,i)=>isClosed(d)&&!A[i].length?74:Math.max(136,Math.max(0,...A[i].map(x=>x.n))*116)),cols='68px '+ws.map(w=>w===74?'minmax(74px,.45fr)':`minmax(${w}px,1fr)`).join(' '),tw=68+ws.reduce((x,y)=>x+y);
+ let ticks='';for(let m=g0;m<g1;m+=S.slot)ticks+=`<span class="n" style="top:${(m-g0)*px}px">${t12(m)}</span>`;
+ c.innerHTML=`<div class="wk" style="min-width:${tw}px;grid-template-columns:${cols}"><div class="dh corner"></div>`+D.map(d=>{const w=peak(byD[d]||[],t=>t.workers);return`<button type="button" class="dh${d===tod?' tod':''}${d===(selDay||tod)?' sel':''}" data-sel="${d}"><b>${dn(pd(d).getDay())}</b><small class="n">${fmt(pd(d),{day:'numeric',month:'numeric'})}${isClosed(d)?L(' مغلق',' closed'):w?L('، ',', ')+wk(w):''}</small></button>`}).join('')+
+ `<div class="tc" style="height:${H}px">${ticks}</div>`+D.map((d,i)=>{const cl=isClosed(d);
+ return`<div class="dc${cl?' off':''}" data-day="${d}" style="height:${H}px;--slot:${rh}px">${cl?`<p>${L('يوم إجازة<br>مغلق','Day off<br>Closed')}</p>`:(g0<S.start?`<div class="out" style="top:0;height:${(S.start-g0)*px}px"></div>`:'')+(g1>S.end?`<div class="out" style="top:${(S.end-g0)*px}px;bottom:0"></div>`:'')}${d===tod&&mn>g0&&mn<g1?`<div class="nowl" style="top:${(mn-g0)*px}px"></div>`:''}`+
+ A[i].map(({t,i,n})=>{const k=check(t);return`<div class="trip ${sc(t)}${k.E.length?' bad':''}" role="button" tabindex="0" data-trip="${esc(t.id)}" style="top:${(t.start-g0)*px}px;height:${(t.end-t.start)*px}px;inset-inline-start:calc(${i/n*100}% + 2px);width:calc(${100/n}% - 4px)" title="${esc(k.E[0]||k.W[0]||'')}"><strong>${esc(name('supervisors',t.sup)||L('بلا مشرف','No supervisor'))}</strong><span class="n">${rg(t.start,t.end)}</span><div class="os">${t.orderIds.map(o=>`<span class="o n" data-order="${esc(o)}">${esc(O.get(o)?.no||'؟')}</span>`).join('')}</div><span>${esc(and([name('dinas',t.dina)||L('بلا دينا','No dina'),wk(t.workers)]))}</span><span>${esc(name('drivers',t.driver)||L('بلا سائق','No driver'))}</span><span class="m">${L('رحلة','Trip')} ${t.no}${L('، ',', ')}${stat()[t.status]}</span>${t.status==='done'?'':`<div class="grip" data-grip="${esc(t.id)}" title="${L('اسحب لتقصير الرحلة أو تمديدها','Drag to shorten or extend')}"></div>`}</div>`}).join('')+'</div>'}).join('')+'</div>'}
+const blocks=(a,b)=>{const o=[];for(let f=new Date(a.getFullYear(),a.getMonth(),1);f<=b;f=new Date(f.getFullYear(),f.getMonth()+1,1)){const e=new Date(f.getFullYear(),f.getMonth()+1,0),s=sat(f);o.push({h:fmt(f,{month:'long',year:'numeric'}),s,n:Math.ceil((days(s,e)+1)/7)*7,m:f.getMonth()})}return o};
+const W7=[6,0,1,2,3,4,5];
+function months(c,a,b,n){
+ const tod=iso(new Date()),bl=n<=35&&range!=='m1'?[{h:'',s:sat(a),n:Math.ceil((days(sat(a),b)+1)/7)*7,m:null}]:blocks(a,b);
+ c.innerHTML=bl.map(k=>`<div class="mo">${k.h&&bl.length>1?`<h2 class="mt">${k.h}</h2>`:''}${W7.map(i=>`<div class="dh">${dn(i)}</div>`).join('')}${Array.from({length:k.n},(_,i)=>{const d=add(k.s,i),s=iso(d);if(k.m!==null&&d.getMonth()!==k.m||d<a||d>b)return'<div class="cell"></div>';const cl=isClosed(s),w=peak(byD[s]||[],t=>t.workers);
+ return`<div class="cell${cl?' off':''}${s===tod?' tod':''}" data-day="${s}"><button type="button" data-go="${s}" aria-label="${esc(dl(s))}"><b class="n">${k.m===null&&(d.getDate()===1||!i)?fmt(d,{day:'numeric',month:'short'}):d.getDate()}</b><span class="m n">${cl?L('إجازة / مغلق','Day off'):w?wk(w):''}</span></button>${seen(s).map(t=>`<div class="chip ${sc(t)}${check(t).E.length?' bad':''}" role="button" tabindex="0" data-trip="${esc(t.id)}"><span><b>${esc(name('supervisors',t.sup)||L('بلا مشرف','No supervisor'))}</b></span><span class="n">${rg(t.start,t.end)}</span><span class="n">${esc(and(t.orderIds.map(o=>O.get(o)?.no||'؟')))}</span></div>`).join('')}</div>`}).join('')}</div>`).join('')}
+function year(c,a,b){const tod=iso(new Date());
+ c.innerHTML=`<div class="yr">${blocks(a,b).map(k=>`<section><h2>${k.h}</h2><div class="mi">${W7.map(i=>`<small>${dn(i).replace('ال','').slice(0,lang==='ar'?4:2)}</small>`).join('')}${Array.from({length:k.n},(_,i)=>{const d=add(k.s,i),s=iso(d);if(d.getMonth()!==k.m||d<a||d>b)return'<span></span>';const l=seen(s);return`<button type="button" data-day="${s}" data-go="${s}" class="n${isClosed(s)?' off':''}${s===tod?' tod':''}" data-tip="${esc(dl(s)+(l.length?'\n'+l.map(t=>rg(t.start,t.end)+' '+(name('supervisors',t.sup)||L('بلا مشرف','No supervisor'))).join('\n'):isClosed(s)?'\n'+L('يوم إجازة / مغلق','Day off / closed'):''))}">${d.getDate()}<i>${l.slice(0,6).map(t=>`<u class="${sc(t)}"></u>`).join('')}</i></button>`}).join('')}</div></section>`).join('')}</div>`}
+const tripRow=t=>({[L('الرحلة','Trip')]:t.no,[L('التاريخ','Date')]:dl(t.date),[L('الوقت','Time')]:rg(t.start,t.end),[L('المدة','Length')]:du(t.end-t.start),[L('الطلبات','Orders')]:and(t.orderIds.map(o=>O.get(o)?.no||'؟')),[kl('supervisors')]:name('supervisors',t.sup)||'—',[kl('dinas')]:name('dinas',t.dina)||'—',[kl('drivers')]:name('drivers',t.driver)||'—',[L('العمال','Workers')]:t.workers,[L('الحالة','Status')]:stat()[t.status]});
+const inR=(a,b)=>{a=iso(a);b=iso(b);return[...T.values()].filter(t=>t.date>=a&&t.date<=b).sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start)};
+const rows=(a,b)=>{const s=flt.q.trim().toLowerCase();return inR(a,b).filter(t=>!dim(t)&&(!flt.st||(flt.st==='bad'?check(t).E.length:RES()[flt.st]?res(t)===flt.st:t.status===flt.st))&&(!s||[t.no,t.notes,name('dinas',t.dina),name('drivers',t.driver),...t.orderIds.map(i=>{const o=O.get(i);return o?o.no+' '+o.desc+' '+o.loc:''})].join(' ').toLowerCase().includes(s)))};
+function tbody(a,b){const l=rows(a,b),K=l[0]?Object.keys(tripRow(l[0])):[];
+ $('tb').innerHTML=l.length?`<table class="stack"><thead><tr>${K.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.map(t=>{const r=tripRow(t);return`<tr data-trip="${esc(t.id)}" tabindex="0">${K.map((k,i)=>`<td data-l="${k}">${i===9?`<span><span class="st">${r[k]}</span>${res(t)?` <span class="st${res(t)==='miss'||res(t)==='late'?' x':''}">${RES()[res(t)]}</span>`:''}${check(t).E.length?` <span class="st x">${L('تعارض','Conflict')}</span>`:''}</span>`:i===5?`<span class="who2 ${sc(t)}">${esc(r[k])}</span>`:`<span class="n">${esc(r[k])}</span>`}</td>`).join('')}</tr>`}).join('')}</tbody></table>`:`<p class="m">${L('لا توجد رحلات مطابقة ضمن هذه الفترة.','No matching trips in this period.')}</p>`}
+function table(c,a,b){
+ if(!$('tb')||$('tb').dataset.l!==lang||$('fst').value!==flt.st)c.innerHTML=`<div class="tbl"><div class="flt"><input id="fq" placeholder="${L('ابحث برقم الطلب أو الموقع أو السائق','Search order, location or driver')}"><select id="fst" aria-label="${L('الحالة','Status')}"><option value="">${L('كل الحالات','All statuses')}</option>${Object.entries({...stat(),...RES()}).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}<option value="bad">${L('فيها تعارض','With conflicts')}</option></select></div><div id="tb" data-l="${lang}"></div></div>`,$('fq').value=flt.q,$('fst').value=flt.st;
+ tbody(a,b)}
+/* ---------- manager: follow-up ---------- */
+const STG=()=>[['un',L('غير مجدولة','Unscheduled')],['draft',L('بانتظار الاعتماد','Awaiting approval')],['ok',L('معتمدة','Approved')],['run',L('جارية الآن','Under way')],['done',L('مكتملة','Completed')],['miss',L('فائتة','Missed')]];
+const stage=o=>{const t=T.get(where.get(o.id));if(!t)return'un';if(t.status==='done')return'done';if(res(t)==='miss')return'miss';if(t.status==='run'||t.status==='ok'&&t.date===iso(new Date())&&t.start<=nowM())return'run';return t.status==='draft'?'draft':'ok'};
+const age=o=>o.date?Math.max(0,days(pd(o.date),new Date())):0,trip=o=>T.get(where.get(o.id));
+const scope=(a,b)=>{a=iso(a);b=iso(b);return[...O.values()].filter(o=>{const t=trip(o);return!t||t.date>=a&&t.date<=b})};
+function follow(a,b,noStage){const s=dig(af.q.trim().toLowerCase()),R={miss:0,un:1,run:2,draft:3,ok:4,done:5};
+ return scope(a,b).filter(o=>(!af.cat||catOf(o)===af.cat)&&(!af.sup||trip(o)?.sup===af.sup)&&(!s||[o.no,o.desc,o.loc,o.type].join(' ').toLowerCase().includes(s))&&(noStage||!af.st||stage(o)===af.st))
+ .map(o=>({o,k:stage(o),t:trip(o)})).sort((x,y)=>R[x.k]-R[y.k]||(x.t&&y.t?x.t.date.localeCompare(y.t.date)||x.t.start-y.t.start:x.o.pri-y.o.pri||age(y.o)-age(x.o)))}
+const orderRow=({o,k,t})=>({[L('الطلب','Order')]:o.no,[L('الوصف','Description')]:o.desc||'—',[L('الموقع','Location')]:o.loc||'—',[L('النوع','Type')]:name('cats',catOf(o)),[L('الأولوية','Priority')]:pri()[o.pri],[L('المرحلة','Stage')]:STG().find(x=>x[0]===k)[1],[L('الموعد','When')]:t?dl(t.date)+L('، ',', ')+rg(t.start,t.end):age(o)?L(`ينتظر منذ ${dd(age(o))}`,`Waiting ${age(o)} days`):L('أضيف اليوم','Added today'),[L('المشرف','Supervisor')]:t?name('supervisors',t.sup)||L('غير محدد','Not set'):'—'});
+function attention(){const tod=iso(new Date()),near=iso(add(new Date(),1)),A=[],put=(p,k,h,s,at)=>A.push({p,k,h,s,at});
+ for(const t of [...T.values()].sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start)){if(t.status==='done')continue;const n=L('رحلة ','Trip ')+t.no,w=and([dl(t.date),rg(t.start,t.end),name('supervisors',t.sup)].filter(Boolean)),at=`data-trip="${esc(t.id)}"`,e=check(t).E[0];
+  if(res(t)==='miss')put(0,'miss',n+L(': فات موعدها ولم تكتمل',': time passed, not completed'),w,at);else if(e)put(1,'miss',n+L(': فيها تعارض',': has a conflict'),e,at);
+  else if(t.status==='run'&&t.date===tod&&t.end<=nowM())put(1,'run',n+L(': تجاوزت وقتها وما زالت جارية',': past its end time, still under way'),w,at);
+  else if(t.status==='draft'&&t.date<=near)put(2,'draft',n+L(': موعدها قريب ولم تُعتمد',': coming up, not approved'),missing(t).length?L('ينقصها: ','Missing: ')+and(missing(t)):w,at)}
+ for(const o of unsched()){const at=`data-order="${esc(o.id)}"`,w=and([o.desc,o.loc].filter(Boolean));if(o.pri===0)put(1,'un',L(`طلب ${o.no}: عاجل ولم يُجدول`,`Order ${o.no}: urgent, not scheduled`),w,at);else if(age(o)>=7)put(3,'un',L(`طلب ${o.no}: ينتظر منذ ${dd(age(o))}`,`Order ${o.no}: waiting ${age(o)} days`),w,at)}
+ return A.sort((x,y)=>x.p-y.p)}
+function timeline(ra,rb){const T0=iso(new Date()),A=iso(ra),B=iso(rb);let d=A;if(A!==B){if(T0>=A&&T0<=B){d=T0;for(let i=0;i<14&&isClosed(d);i++)d=iso(add(pd(d),1));if(d>B)d=T0}else{d=inR(ra,rb)[0]?.date||A;for(let i=0;i<7&&isClosed(d)&&d<B;i++)d=iso(add(pd(d),1))}}
+ const l=byD[d]||[],a=Math.min(S.start,...l.map(t=>t.start)),b=Math.max(S.end,...l.map(t=>t.end)),pc=m=>(m-a)/(b-a)*100,tod=d===iso(new Date()),now=nowM(),H=[];for(let m=Math.ceil(a/60)*60;m<=b;m+=60)H.push(m);
+ const R=[...S.supervisors,...(l.some(t=>!name('supervisors',t.sup))?[{id:'',name:'بلا مشرف',en:'Not set'}]:[])];
+ return`<h2>${tod?L('جدول اليوم','Today'):L('جدول','Schedule for')}${tod?L('، ',', '):' '}${esc(dl(d))}</h2><div class="scroll" style="overflow-x:auto"><div class="tl"><div class="h n">${H.map(m=>`<span style="inset-inline-start:${pc(m)}%">${t12(m).replace(':00','')}</span>`).join('')}</div>${R.map(x=>{const g=lanes(l.filter(t=>x.id?t.sup===x.id:!name('supervisors',t.sup))),n=Math.max(1,...g.map(z=>z.i+1));return`<div class="r ${si(x.id)}"><span class="who2">${esc(nm(x))}</span><div class="l" style="height:${n*42+4}px;background:none">${H.map(m=>`<i style="position:absolute;top:0;bottom:0;width:1px;background:var(--line);inset-inline-start:${pc(m)}%"></i>`).join('')}${tod&&now>a&&now<b?`<i class="nl" style="inset-inline-start:${pc(now)}%"></i>`:''}${g.map(({t,i})=>`<button type="button" class="${t.status==='draft'?'dr':t.status==='done'?'dn':''}" data-trip="${esc(t.id)}" data-tip="${esc(L('رحلة ','Trip ')+t.no+L('، ',', ')+stat()[t.status]+'\n'+rg(t.start,t.end)+'\n'+and([name('dinas',t.dina)||L('بلا دينا','No dina'),name('drivers',t.driver)||L('بلا سائق','No driver'),wk(t.workers)])+t.orderIds.map(i=>O.get(i)).filter(Boolean).map(o=>'\n'+o.no+' '+o.desc).join(''))}" style="top:${i*42+4}px;height:38px;inset-inline-start:${pc(t.start)}%;width:calc(${pc(t.end)-pc(t.start)}% - 2px)"><b class="n">${esc(and(t.orderIds.map(i=>O.get(i)?.no||'؟')))}</b><br>${esc(O.get(t.orderIds[0])?.loc||'')}</button>`).join('')}</div></div>`}).join('')}</div></div>${l.length?'':`<p class="m">${isClosed(d)?L('يوم إجازة / مغلق.','Day off / closed.'):L('لا رحلات في هذا اليوم.','No trips on this day.')}</p>`}`}
+function track(a,b){const l=follow(a,b),cut=l.slice(0,af.n),K=l[0]?Object.keys(orderRow(l[0])):[];
+ $('ft').innerHTML=l.length?`<table class="stack"><thead><tr>${K.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${cut.map(x=>{const r=orderRow(x);return`<tr data-order="${esc(x.o.id)}" tabindex="0">${K.map((k,i)=>`<td data-l="${k}">${i===5?`<span><span class="stg k-${x.k}">${r[k]}</span></span>`:i===4?`<span><em class="pr p${x.o.pri}">${r[k]}</em></span>`:i===7&&x.t?`<span class="who2 ${sc(x.t)}">${esc(r[k])}</span>`:i===0?`<b class="n">${esc(r[k])}</b>`:`<span class="n">${esc(r[k])}</span>`}</td>`).join('')}</tr>`}).join('')}</tbody></table>${l.length>cut.length?`<p><button type="button" data-a="more">${L('عرض المزيد','Show more')} (${l.length-cut.length})</button></p>`:''}`:`<p class="m">${ready?L('لا توجد طلبات مطابقة.','No matching orders.'):L('جارٍ تحميل البيانات…','Loading…')}</p>`;$('fc').textContent=`(${l.length})`}
+function manager(c,a,b){const key=lang+mode+JSON.stringify([S.cats,S.supervisors]),st=c.scrollTop,opt=(l,v)=>l.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
+ if(c.dataset.k!==key){c.dataset.k=key;c.innerHTML=`<div id="fa"></div>${mode==='follow'?`<section class="trk"><h2>${L('كل الطلبات','All orders')} <span id="fc" class="n m"></span></h2><div class="flt"><input id="aq" type="search" placeholder="${L('ابحث برقم الطلب أو الوصف أو الموقع','Search number, description or location')}"><select id="acat" aria-label="${L('النوع','Type')}">${opt([['',L('كل الأنواع','All types')],...S.cats.map(x=>[x.id,nm(x)])],af.cat)}</select><select id="asup" aria-label="${kl('supervisors')}">${opt([['',L('كل المشرفين','All supervisors')],...S.supervisors.map(x=>[x.id,nm(x)])],af.sup)}</select></div><div id="ft"></div></section>`:''}`;if($('aq'))$('aq').value=af.q}
+ if(mode!=='follow'){mode==='perf'?analytics($('fa'),a,b):deep($('fa'),a,b);c.scrollTop=st;return}
+ pipe(a,b);track(a,b);c.scrollTop=st}
+function pipe(a,b){const n={};for(const x of follow(a,b,1))n[x.k]=(n[x.k]||0)+1;const A=attention(),cell=([k,t])=>`<button type="button" class="k-${k}" data-stg="${k}" aria-pressed="${af.st===k}"><b class="n">${n[k]||0}</b><strong>${t}</strong></button>`,G=STG();
+ $('fa').innerHTML=`<div class="pipe" role="group" aria-label="${L('مراحل الطلبات','Order stages')}">${G.slice(0,5).map(cell).join('')}<i></i>${cell(G[5])}</div>
+ ${O.size<3&&ready&&writer?`<p class="void" style="margin:14px 0 0;display:flex">${L('البيانات قليلة حتى الآن. لمشاهدة الصفحة ممتلئة، حمّل أمثلة ثم احذفها بضغطة.','There is little data yet. Load samples to see this page filled in, then remove them in one click.')} <button type="button" data-a="demo">${L('تحميل أمثلة','Load samples')}</button></p>`:''}
+ <div class="duo"><section>${timeline(a,b)}</section><section class="att"><h2>${L('تحتاج تدخلًا الآن','Needs action now')} (${A.length})</h2>${A.slice(0,5).map(x=>`<div class="row"><div><b>${esc(x.h)}</b><span class="m">${esc(x.s)}</span></div><button type="button" ${x.at}>${L('فتح','Open')}</button></div>`).join('')||`<p class="m">${L('لا شيء عالق. كل الرحلات في مسارها.','Nothing is stuck. All trips are on track.')}</p>`}${A.length>5?`<details><summary style="padding:10px 0;cursor:pointer">${L('عرض البقية','Show the rest')} (${A.length-5})</summary>${A.slice(5,30).map(x=>`<div class="row"><div><b>${esc(x.h)}</b><span class="m">${esc(x.s)}</span></div><button type="button" ${x.at}>${L('فتح','Open')}</button></div>`).join('')}</details>`:''}</section></div>`}
+/* ---------- manager: performance ---------- */
+function analytics(c,a,b){
+ const st=c.scrollTop,l=inR(a,b),un=unsched(),so=l.flatMap(t=>t.orderIds.map(i=>O.get(i)).filter(Boolean)),n=l.length,av=(f)=>n?l.reduce((x,t)=>x+f(t),0)/n:0,D=t=>t.end-t.start;
+ const fx=x=>String(+x.toFixed(1));let open=0;for(let d=a;d<=b;d=add(d,1))if(!isClosed(iso(d)))open++;
+ const use=open?l.reduce((x,t)=>x+t.workers*D(t),0)/(S.maxWorkers*(S.end-S.start)*open)*100:0,tod=new Date(),old=Math.max(0,...un.map(age)),cnt=s=>l.filter(t=>t.status===s).length;
+ const k=[[so.length,L('طلبات مجدولة','Scheduled orders'),L(`منها ${l.filter(t=>t.status==='done').reduce((x,t)=>x+t.orderIds.length,0)} مكتملة`,`${l.filter(t=>t.status==='done').reduce((x,t)=>x+t.orderIds.length,0)} completed`),'hi'],
+ [un.length,L('طلبات غير مجدولة الآن','Unscheduled orders now'),un.length?L(`أقدمها منذ ${dd(old)}`,`Oldest: ${old} days`):L('لا شيء معلق','Nothing waiting')],
+ [n,L('رحلات','Trips'),L(`${cnt('draft')} بانتظار الاعتماد`,`${cnt('draft')} awaiting approval`)],
+ [n?du(av(D)):'—',L('متوسط مدة الرحلة','Average trip length'),n?L(`من ${du(Math.min(...l.map(D)))} إلى ${du(Math.max(...l.map(D)))}`,`${du(Math.min(...l.map(D)))} to ${du(Math.max(...l.map(D)))}`):''],
+ [n?fx(av(t=>t.orderIds.length)):'—',L('متوسط الطلبات في الرحلة','Average orders per trip'),n?L(`ومتوسط العمال ${fx(av(t=>t.workers))}`,`${fx(av(t=>t.workers))} workers on average`):''],
+ [n?fx(use)+'%':'—',L('استغلال العمالة','Labour use'),L(`من ${S.maxWorkers} عاملًا، وأيام العمل ${open}`,`of ${S.maxWorkers} workers over ${open} working days`)]];
+ /* buckets */
+ const N=days(a,b)+1,mode=N<=31?'d':N<=190?'w':'m',B=[];
+ if(mode==='d')for(let d=a;d<=b;d=add(d,1))B.push([iso(d),iso(d),N<=14?dn(d.getDay()):String(d.getDate()),dl(iso(d))]);
+ else if(mode==='w')for(let d=sat(a);d<=b;d=add(d,7))B.push([iso(d),iso(add(d,6)),fmt(d,{day:'numeric',month:'numeric'}),L('أسبوع ','Week of ')+dl(iso(d))]);
+ else for(const m of blocks(a,b)){const f=add(m.s,7);B.push([iso(new Date(f.getFullYear(),f.getMonth(),1)),iso(new Date(f.getFullYear(),f.getMonth()+1,0)),fmt(f,{month:'short'}),m.h])}
+ const sups=[...S.supervisors,{id:'',name:'بلا مشرف',en:'No supervisor'}].filter(x=>x.id||l.some(t=>!t.sup)),bs=B.map(([x,y])=>l.filter(t=>t.date>=x&&t.date<=y)),mx=Math.max(1,...bs.map(x=>x.length)),ev=Math.ceil(B.length/(innerWidth<720?7:16));
+ const bars=(R,max)=>`<div class="hb">${R.map(r=>`<span>${r.l}</span><div class="t" data-tip="${esc(r.tip)}" tabindex="0">${r.v.map(([v,cl])=>v?`<i class="${cl}" style="width:${v/max*100}%"></i>`:'').join('')}</div><b class="n">${r.r}</b>`).join('')}</div>`;
+ const by=(f,id)=>l.filter(t=>t[f]===id),hrs=x=>x.reduce((s,t)=>s+D(t),0);
+ const cats=S.cats.map(x=>{const s=so.filter(o=>catOf(o)===x.id),u=un.filter(o=>catOf(o)===x.id),av=s.length?s.reduce((z,o)=>z+o.dur,0)/s.length:0;return{x,s:s.length,u:u.length,av}}),cm=Math.max(1,...cats.map(x=>x.s+x.u));
+ const rs=Object.fromEntries(['miss','early','late','time'].map(k=>[k,l.filter(t=>res(t)===k)])),nt=l.filter(t=>t.status==='done'&&t.aEnd==null).length;
+ const card=(k,col,on,sub)=>`<button type="button" data-res="${k}" style="--c:${col};--on:${on}"><b class="n">${rs[k].length}</b><strong>${RES()[k]}</strong><small>${sub}</small></button>`;
+ const ml={};for(const t of rs.miss)for(const x of new Set(t.orderIds.map(i=>O.get(i)?.loc).filter(Boolean)))ml[x]=(ml[x]||0)+1;
+ const rk=S.supervisors.map(x=>{const m=by('sup',x.id).filter(t=>res(t)),g=m.filter(t=>res(t)==='time'||res(t)==='early').length;return{x,n:m.length,g,p:m.length?g/m.length*100:-1}}).filter(x=>x.n).sort((a,b)=>b.p-a.p||b.n-a.n);
+ c.innerHTML=`<div class="out4">${card('miss','#c4210b','#fff',L('انتهى وقتها ولم تُسجَّل مكتملة','Time passed, not marked complete'))}${card('early','#1f54dd','#fff',L(`قبل الموعد بأكثر من ${TOL} دقيقة`,`Over ${TOL} min before the end time`))}${card('late','#f5b800','#1c1400',L(`بعد الموعد بأكثر من ${TOL} دقيقة`,`Over ${TOL} min after the end time`))}${card('time','#0a6b45','#fff',L(`ضمن ${TOL} دقيقة من الموعد`,`Within ${TOL} min of the end time`))}</div>
+ ${nt?`<p class="m" style="margin:-6px 0 14px">${L(`رحلات مكتملة بلا وقت انتهاء فعلي، ولا تدخل في البطاقات: ${nt}`,`Completed trips with no actual end time, not counted above: ${nt}`)}</p>`:''}
+ <div class="kp">${k.map(([v,t,s,h])=>`<div class="${h||''}"><b class="n">${v}</b><span>${t}</span><small>${s}</small></div>`).join('')}</div>
+ <div class="g2"><section class="w"><h2>${mode==='d'?L('الرحلات في كل يوم','Trips per day'):mode==='w'?L('الرحلات في كل أسبوع','Trips per week'):L('الرحلات في كل شهر','Trips per month')}</h2>
+ <div class="lg">${sups.map(x=>`<span class="who2 ${si(x.id)}">${esc(nm(x))}</span>`).join('')}</div>
+ <div class="cols">${bs.map((x,i)=>`<div tabindex="0" data-tip="${esc(B[i][3]+'\n'+L('الرحلات: ','Trips: ')+x.length+sups.map(s=>{const n=x.filter(t=>(t.sup||'')===s.id).length;return n?'\n'+nm(s)+': '+n:''}).join(''))}">${x.length?`<b class="n">${x.length}</b>`:''}${sups.map(s=>{const n=x.filter(t=>(t.sup||'')===s.id).length;return n?`<i class="${si(s.id)}" style="height:${n/mx*150}px"></i>`:''}).join('')}</div>`).join('')}</div><div class="xl n">${B.map((x,i)=>`<span>${i%ev?'':x[2]}</span>`).join('')}</div></section>
+ <section><h2>${L('الطلبات حسب نوع العملية','Orders by operation type')}</h2><div class="lg"><span class="who2" style="--c:var(--blue)">${L('مجدولة','Scheduled')}</span><span class="who2" style="--c:light-dark(#9fb4f7,#5468b8)">${L('غير مجدولة','Unscheduled')}</span></div>${bars(cats.map(x=>({l:esc(nm(x.x)),v:[[x.s,''],[x.u,'lo']],r:x.s+x.u,tip:nm(x.x)+'\n'+L('مجدولة: ','Scheduled: ')+x.s+'\n'+L('غير مجدولة: ','Unscheduled: ')+x.u+(x.av?'\n'+L('متوسط مدة الطلب: ','Average order time: ')+du(x.av):'')})),cm)}</section>
+ <section><h2>${L('التزام المشرفين بالوقت','Supervisor punctuality')}</h2>${rk.length?bars(rk.map(z=>({l:`<span class="who2 ${si(z.x.id)}">${esc(nm(z.x))}</span>`,v:[[z.p,si(z.x.id)]],r:Math.round(z.p)+'%',tip:nm(z.x)+'\n'+L(`بلا تأخير: ${z.g} من ${z.n}`,`Not late: ${z.g} of ${z.n}`)})),100):`<p class="m">${L('يظهر بعد تسجيل أوقات الانتهاء.','Appears once end times are recorded.')}</p>`}</section>
+ <section><h2>${L('ساعات العمل لكل مشرف','Hours per supervisor')}</h2>${bars(S.supervisors.map(x=>{const t=by('sup',x.id);return{l:`<span class="who2 ${si(x.id)}">${esc(nm(x))}</span>`,v:[[hrs(t),si(x.id)]],r:du(hrs(t)),tip:nm(x)+'\n'+L('الرحلات: ','Trips: ')+t.length+'\n'+L('متوسط الرحلة: ','Average trip: ')+(t.length?du(hrs(t)/t.length):'—')}}),Math.max(1,...S.supervisors.map(x=>hrs(by('sup',x.id)))))}</section>
+ <section><h2>${L('المواقع الأكثر تفويتًا','Most missed locations')}</h2>${Object.keys(ml).length?bars(Object.entries(ml).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([x,n])=>({l:esc(x),v:[[n,'k-miss']],r:n,tip:x+': '+n})),Math.max(...Object.values(ml))):`<p class="m">${L('لا رحلات فائتة في هذه الفترة.','No missed trips in this period.')}</p>`}</section>
+ <section><h2>${L('ساعات تشغيل كل دينا','Hours per dina')}</h2>${bars(S.dinas.map(x=>{const t=by('dina',x.id);return{l:esc(nm(x)),v:[[hrs(t),'']],r:du(hrs(t)),tip:nm(x)+'\n'+L('الرحلات: ','Trips: ')+t.length}}),Math.max(1,...S.dinas.map(x=>hrs(by('dina',x.id)))))}</section>
+ </div>`;c.scrollTop=st}
+/* ---------- coordinator: deep analysis ---------- */
+let dp='sup';
+const locK=o=>(o?.loc||'').trim(),avg=(l,f)=>l.length?l.reduce((s,x)=>s+f(x),0)/l.length:null;
+const openDays=(a,b)=>{let n=0;for(let d=a;d<=b;d=add(d,1))if(!isClosed(iso(d)))n++;return n};
+function metrics(l,a,b){const os=l.flatMap(t=>t.orderIds.map(i=>[O.get(i),t]).filter(x=>x[0])),ev=l.filter(t=>res(t)),tm=l.filter(t=>t.status==='done'&&t.aEnd!=null),od=openDays(a,b),mins=S.end-S.start;
+ return{load:avg(l.filter(t=>t.arrAt!=null&&t.loadAt!=null),t=>t.loadAt-t.arrAt),arr:avg(l.filter(t=>t.arrAt!=null),t=>t.arrAt-t.start),n:l.length,ord:os.length,done:l.filter(t=>t.status==='done').length,len:avg(l,t=>t.end-t.start),per:avg(l,t=>t.orderIds.length),lead:avg(os.filter(([o])=>o.date),([o,t])=>Math.max(0,days(pd(o.date),pd(t.date)))),use:od&&l.length?l.reduce((s,t)=>s+t.workers*(t.end-t.start),0)/(S.maxWorkers*mins*od)*100:null,din:od&&l.length?l.reduce((s,t)=>s+(t.end-t.start),0)/(Math.max(1,live('dinas').length)*mins*od)*100:null,ok:ev.length?ev.filter(t=>['time','early'].includes(res(t))).length/ev.length*100:null,dev:avg(tm,t=>t.aEnd-t.end),miss:l.filter(t=>res(t)==='miss').length}}
+const DIM=()=>({sup:[kl('supervisors'),t=>[name('supervisors',t.sup)||L('بلا مشرف','Not set')]],cat:[L('نوع العملية','Type'),t=>[...new Set(t.orderIds.map(i=>O.get(i)).filter(Boolean).map(o=>name('cats',catOf(o))))]],loc:[L('الموقع','Location'),t=>[...new Set(t.orderIds.map(i=>locK(O.get(i))).filter(Boolean))]],driver:[kl('drivers'),t=>[name('drivers',t.driver)||L('بلا سائق','Not set')]],dina:[kl('dinas'),t=>[name('dinas',t.dina)||L('بلا دينا','Not set')]],hour:[L('ساعة البدء','Start hour'),t=>[t12(Math.floor(t.start/60)*60)]],day:[L('يوم الأسبوع','Weekday'),t=>[dn(pd(t.date).getDay())]]});
+function groups(l,k){const m=new Map();for(const t of l)for(const g of DIM()[k][1](t))(m.get(g)||m.set(g,[]).get(g)).push(t);return[...m].map(([g,x])=>{const tm=x.filter(t=>t.status==='done'&&t.aEnd!=null),ev=x.filter(t=>res(t));return{g,x,n:x.length,ord:x.reduce((s,t)=>s+t.orderIds.length,0),hrs:x.reduce((s,t)=>s+t.end-t.start,0),tm:tm.length,dev:avg(tm,t=>t.aEnd-t.end),late:x.filter(t=>res(t)==='late').length,miss:x.filter(t=>res(t)==='miss').length,ev:ev.length,ok:ev.length?ev.filter(t=>['time','early'].includes(res(t))).length/ev.length*100:null}}).sort((a,b)=>b.n-a.n)}
+/* orders that could ride together */
+function merges(){const tod=iso(new Date()),un=unsched().filter(o=>locK(o)),fut=[...T.values()].filter(t=>t.date>=tod&&t.status!=='done'&&t.status!=='run'&&res(t)!=='miss').sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start),A=[],left=[];
+ for(const o of un){const t=fut.find(t=>{if(!t.orderIds.some(i=>locK(O.get(i))===locK(o)))return false;const x=joined(t,o);return sum(x)<=x.end-x.start&&!check(x).E.length});t?A.push({o,t}):left.push(o)}
+ const g={};for(const o of left)(g[locK(o)]??=[]).push(o);const pairs=[];for(let i=0;i<fut.length;i++)for(let j=i+1;j<fut.length&&fut[j].date===fut[i].date;j++){const s=fut[i].orderIds.map(k=>locK(O.get(k))).find(x=>x&&fut[j].orderIds.some(k=>locK(O.get(k))===x));if(s)pairs.push([fut[i],fut[j],s])}
+ return{A,G:Object.entries(g).filter(x=>x[1].length>1),pairs}}
+function deep(c,a,b){
+ const l=inR(a,b),un=unsched(),tod=new Date(),N=days(a,b)+1,mo=/^m/.test(range)?+range.slice(1):0,pa=mo?new Date(a.getFullYear(),a.getMonth()-mo,1):add(a,-N),pb=add(a,-1),pl=inR(pa,pb),M=metrics(l,a,b),P=metrics(pl,pa,pb),fx=x=>String(+x.toFixed(1)),od=openDays(a,b),mins=S.end-S.start;
+ /* load by weekday and hour */
+ const HH=[];for(let m=S.start;m<S.end;m+=60)HH.push([m,Math.min(S.end,m+60)]);const cntD=[0,0,0,0,0,0,0],load={};
+ for(let d=a;d<=b;d=add(d,1))if(!isClosed(iso(d)))cntD[d.getDay()]++;
+ for(const t of l){const w=pd(t.date).getDay();HH.forEach(([x,y],i)=>{const o=Math.min(y,t.end)-Math.max(x,t.start);if(o>0)load[w+'-'+i]=(load[w+'-'+i]||0)+o*t.workers/(y-x)})}
+ const WD=W7.filter(i=>cntD[i]),lv=(w,i)=>(load[w+'-'+i]||0)/Math.max(1,cntD[w])/S.maxWorkers*100,dayU=WD.map(w=>[w,avg(HH,h=>lv(w,HH.indexOf(h)))]).sort((x,y)=>y[1]-x[1]);
+ let hot=[0,0,-1];for(const w of WD)HH.forEach((_,i)=>{if(lv(w,i)>hot[2])hot=[w,i,lv(w,i)]});
+ /* resources */
+ const byDay={};for(const t of l)(byDay[t.date]??=[]).push(t);const D=Object.values(byDay),RS=[[L('العمال','Workers'),t=>t.workers,S.maxWorkers],...['dinas','drivers','supervisors'].map(k=>[kp(k),()=>1,live(k).length])].map(([n,f,mx])=>{const p=D.map(x=>peak(x,f));return{n,mx,pk:Math.max(0,...p),hi:p.filter(v=>mx&&v/mx>=.8).length}});
+ const top=[...RS].sort((x,y)=>y.pk/(y.mx||1)-x.pk/(x.mx||1))[0],mg=merges(),old=Math.max(0,...un.map(age));
+ /* findings */
+ const F=[],put=(w,k,h,d)=>F.push({w,k,h,d});
+ if(l.length){const r=top.pk/(top.mx||1);if(r>=.8)put(90,'miss',L(`${top.n} هو المورد الذي يحدّ الجدولة`,`${top.n} limit your schedule`),L(`بلغت الذروة ${top.pk} من ${top.mx}، ووصلت 80% أو أكثر في ${top.hi} من أيام العمل. أشد الساعات ازدحامًا ${dn(hot[0])} عند ${t12(HH[hot[1]][0])}؛ انقل منها الرحلات المرنة أولًا.`,`Peak reached ${top.pk} of ${top.mx}, at 80% or more on ${top.hi} working days. The busiest hour is ${dn(hot[0])} at ${t12(HH[hot[1]][0])}; move flexible trips out of it first.`));
+  else put(20,'ok',L('لديك طاقة غير مستغلة','You have spare capacity'),L(`أعلى مورد استخدامًا هو ${top.n}، وذروته ${top.pk} من ${top.mx} فقط. يمكنك تقديم مواعيد الطلبات المتراكمة دون موارد إضافية.`,`The most used resource is ${top.n}, peaking at only ${top.pk} of ${top.mx}. You can bring waiting orders forward without extra resources.`))}
+ let worst=null;for(const k of['cat','loc','sup','hour','driver'])for(const g of groups(l,k))if(g.tm>=3&&g.dev>10&&(!worst||g.dev>worst.g.dev))worst={k,g};
+ if(worst)put(85,'miss',L(`أكبر تأخير متكرر: ${DIM()[worst.k][0]} «${worst.g.g}»`,`Largest repeated delay: ${DIM()[worst.k][0]} “${worst.g.g}”`),L(`تنتهي رحلاته بعد موعدها بـ ${du(worst.g.dev)} في المتوسط (${worst.g.tm} رحلات مسجّلة). زد المدة المتوقعة بهذا القدر، أو قلل الطلبات في الرحلة، ثم قارن الفترة القادمة.`,`Its trips end ${du(worst.g.dev)} late on average (${worst.g.tm} recorded). Add that much to the expected time or put fewer orders on each trip, then compare next period.`));
+ if(M.miss)put(80,'miss',L(`رحلات مضى وقتها بلا تسجيل: ${M.miss}`,`Trips past their time with no record: ${M.miss}`),L('تأكد هل نُفذت. إن نُفذت فسجّل وقت انتهائها، وإلا فأعد جدولة طلباتها. بقاؤها يخفض نسبة الالتزام ويخفي الأداء الفعلي.','Check whether they ran. If so, record the end time; if not, reschedule the orders. Leaving them lowers punctuality and hides real performance.'));
+ const nt=l.filter(t=>t.status==='done'&&t.aEnd==null).length;if(nt)put(60,'draft',L(`رحلات مكتملة بلا وقت انتهاء فعلي: ${nt}`,`Completed trips with no actual end time: ${nt}`),L('لا تدخل في تحليل التأخير. اضغط «انتهت الآن» عند إغلاق كل رحلة.','They are left out of the delay analysis. Press “Finished now” when closing each trip.'));
+ const pace=od?M.ord/od:0,urg=un.filter(o=>o.pri===0).length;if(un.length)put(urg?75:50,urg?'miss':'draft',L(`طلبات متراكمة: ${un.length}`,`Orders waiting: ${un.length}`),L(`منها ${urg} عاجل، وأقدمها منذ ${dd(old)}.`,`${urg} urgent, the oldest for ${old} days.`)+(pace?L(` بمعدلك الحالي (${fx(pace)} طلب في يوم العمل) تصفيتها تستغرق ${dd(Math.ceil(un.length/pace))} من العمل.`,` At your current pace (${fx(pace)} orders per working day) clearing them takes ${Math.ceil(un.length/pace)} working days.`):''));
+ if(mg.A.length+mg.G.length)put(70,'ok',L('طلبات يمكن دمجها حسب الموقع','Orders you can combine by location'),L(`${mg.A.length} يمكن ضمها إلى رحلات قادمة للموقع نفسه، و${mg.G.length} مواقع فيها أكثر من طلب ينتظر. التفاصيل في آخر الصفحة.`,`${mg.A.length} fit on coming trips to the same place, and ${mg.G.length} places have several orders waiting. Details are at the end of the page.`));
+ const sh=S.supervisors.filter(x=>x.on!==false).map(x=>[nm(x),l.filter(t=>t.sup===x.id).reduce((s,t)=>s+t.end-t.start,0)]).sort((x,y)=>y[1]-x[1]);
+ if(l.length>=5&&sh.length>1&&sh[0][1]>=2*Math.max(60,sh.at(-1)[1]))put(55,'draft',L('توزيع العمل بين المشرفين غير متوازن','Work is uneven across supervisors'),L(`${sh[0][0]}: ${du(sh[0][1])}، و${sh.at(-1)[0]}: ${du(sh.at(-1)[1])}. ابدأ بإسناد الرحلات الجديدة إلى الأقل ساعات.`,`${sh[0][0]}: ${du(sh[0][1])}; ${sh.at(-1)[0]}: ${du(sh.at(-1)[1])}. Give new trips to whoever has the fewest hours.`));
+ if(N>=14&&dayU.length>1&&dayU[0][1]-dayU.at(-1)[1]>=8)put(45,'ok',L(`${dn(dayU.at(-1)[0])} أقل الأيام تحميلًا`,`${dn(dayU.at(-1)[0])} is the lightest day`),L(`تحميله ${fx(dayU.at(-1)[1])}% مقابل ${fx(dayU[0][1])}% يوم ${dn(dayU[0][0])}. وجّه إليه الطلبات غير المرتبطة بيوم محدد.`,`It runs at ${fx(dayU.at(-1)[1])}% against ${fx(dayU[0][1])}% on ${dn(dayU[0][0])}. Send it orders that are not tied to a day.`));
+ const nl=[...O.values()].filter(o=>!locK(o)).length;if(nl)put(30,'draft',L(`طلبات بلا موقع: ${nl}`,`Orders with no location: ${nl}`),L('لا تظهر في تحليل المواقع ولا في فرص الدمج.','They are missing from the location analysis and combining suggestions.'));
+ F.sort((x,y)=>y.w-x.w);
+ /* comparison: 1 = higher is better, -1 = lower is better, 0 = neither */
+ const pct=x=>fx(x)+'%',sg=x=>(x>0?'+':x<0?'−':'')+du(Math.abs(x)),C=[[L('الرحلات','Trips'),M.n,P.n,fx,0],[L('الطلبات المجدولة','Scheduled orders'),M.ord,P.ord,fx,1],[L('بلا تأخير أو تفويت','Neither late nor missed'),M.ok,P.ok,pct,1],[L('الفرق عن وقت الانتهاء','Gap from planned end'),M.dev,P.dev,sg,-1],[L('متوسط مدة التحميل في المستودع','Average loading time'),M.load,P.load,du,-1],[L('الوصول إلى المستودع عن بداية الرحلة','Warehouse arrival against trip start'),M.arr,P.arr,sg,-1],[L('متوسط مدة الرحلة','Average trip length'),M.len,P.len,du,0],[L('الطلبات في الرحلة','Orders per trip'),M.per,P.per,fx,1],[L('الانتظار من الطلب إلى الرحلة (يوم)','Days from order to trip'),M.lead,P.lead,fx,-1],[L('استغلال العمالة','Labour use'),M.use,P.use,pct,1],[L('استغلال الدينات','Dina use'),M.din,P.din,pct,1]];
+ const tm=l.filter(t=>t.status==='done'&&t.aEnd!=null),dv=t=>t.aEnd-t.end,BK=[[L('أبكر بأكثر من 60 د','Over 60 min early'),x=>x<-60,''],[L('أبكر 31 إلى 60 د','31–60 min early'),x=>x>=-60&&x<-TOL,''],[L('ضمن 30 د','Within 30 min'),x=>x>=-TOL&&x<=TOL,'k-done'],[L('متأخرة 31 إلى 60 د','31–60 min late'),x=>x>TOL&&x<=60,'k-draft'],[L('متأخرة أكثر من 60 د','Over 60 min late'),x=>x>60,'k-miss']].map(([g,f,k])=>[g,tm.filter(t=>f(dv(t))).length,k]);
+ const AG=[[L('حتى يومين','Up to 2 days'),0,2],[L('3 إلى 6 أيام','3–6 days'),3,6],[L('7 إلى 13 يومًا','7–13 days'),7,13],[L('14 يومًا فأكثر','14 days or more'),14,1e9]].map(([g,x,y])=>{const z=un.filter(o=>age(o)>=x&&age(o)<=y);return[g,z.filter(o=>o.pri===0).length,z.filter(o=>o.pri!==0).length]});
+ const G=groups(l,dp),bar=(R,mx)=>`<div class="hb">${R.map(r=>`<span>${r[0]}</span><div class="t" tabindex="0" data-tip="${esc(r[3])}">${r[1].map(([v,k])=>v?`<i class="${k}" style="width:${v/mx*100}%"></i>`:'').join('')}</div><b class="n">${r[2]}</b>`).join('')}</div>`,none=t=>`<p class="m">${t}</p>`;
+ c.innerHTML=`<section class="fnd"><h2>${L('ما الذي تبدأ به','Where to start')}</h2>${F.length?`<div>${F.map(f=>`<article class="k-${f.k}"><h3>${esc(f.h)}</h3><p>${esc(f.d)}</p></article>`).join('')}</div>`:none(L('لا توجد بيانات كافية في هذه الفترة لاستخراج ملاحظات. وسّع المدة أو سجّل رحلات أكثر.','Not enough data in this period. Widen the range or record more trips.'))}</section>
+ <div class="g2"><section><h2>${L('مقارنة بالفترة السابقة','Against the previous period')}</h2><p class="m" style="margin:-4px 0 8px">${L('السابقة: ','Previous: ')}${fmt(pa,{day:'numeric',month:'short'})} – ${fmt(pb,{day:'numeric',month:'short',year:'numeric'})}${b>tod?L('. الفترة الحالية لم تنته بعد.','. The current period is not over yet.'):''}</p><table><thead><tr><th>${L('المؤشر','Measure')}</th><th>${L('الحالية','Now')}</th><th>${L('السابقة','Before')}</th><th>${L('التغير','Change')}</th></tr></thead><tbody>${C.map(([n,x,y,f,g])=>{const d=x!=null&&y!=null&&pl.length?x-y:null,same=d==null||Math.abs(d)<.05,cl=same||!g?'':(d*g>0?'up':'dn');return`<tr><td>${n}</td><td class="n"><b>${x==null?'—':f(x)}</b></td><td class="n m">${y==null||!pl.length?'—':f(y)}</td><td class="n ${cl}">${d==null?'—':same?L('ثابت','Same'):(d>0?'▲ ':'▼ ')+f(Math.abs(d)).replace(/^\+/,'')}</td></tr>`}).join('')}</tbody></table></section>
+ <section><h2>${L('أعلى استخدام للموارد في وقت واحد','Peak use of resources at one time')}</h2>${bar(RS.map(r=>[r.n,[[r.pk,r.mx&&r.pk/r.mx>=.8?'k-miss':'']],`<bdi>${r.pk}/${r.mx}</bdi>`,r.n+'\n'+L('أيام بلغت 80% أو أكثر: ','Days at 80% or more: ')+r.hi,r.mx]).map(r=>[r[0],[[r[1][0][0]/(r[4]||1),r[1][0][1]]],r[2],r[3]]),1)}<p class="m">${L('الأحمر: بلغ 80% من الحد أو أكثر.','Red: reached 80% of the limit or more.')}</p>
+ <h2 style="margin-top:26px">${L('الفرق بين الموعد والانتهاء الفعلي','Planned against actual end')}</h2>${tm.length?bar(BK.map(([g,n,k])=>[g,[[n,k]],n,g+': '+n]),Math.max(...BK.map(x=>x[1]))):none(L('يظهر بعد تسجيل أوقات الانتهاء الفعلية.','Appears once actual end times are recorded.'))}</section>
+ <section class="w"><h2>${L('متى يزدحم العمل: نسبة العمالة المشغولة','When work peaks: share of workers busy')}</h2>${l.length?`<div style="overflow-x:auto"><div class="heat" style="grid-template-columns:84px repeat(${HH.length},minmax(62px,1fr))"><span></span>${HH.map(([x])=>`<span class="m n">${t12(x)}</span>`).join('')}${WD.map(w=>`<span>${dn(w)}</span>${HH.map(([x,y],i)=>{const v=lv(w,i);return`<b class="n" tabindex="0" data-tip="${esc(dn(w)+L('، ',', ')+rg(x,y)+'\n'+L('متوسط العمال: ','Average workers: ')+fx(v*S.maxWorkers/100)+L(' من ',' of ')+S.maxWorkers)}" style="background:color-mix(in srgb,#1f54dd ${Math.min(100,Math.round(v))}%,var(--zone));color:${v>45?'#fff':'var(--ink)'}">${Math.round(v)}%</b>`}).join('')}`).join('')}</div></div>`:none(L('لا توجد رحلات في هذه الفترة.','No trips in this period.'))}</section>
+ <section class="w"><h2>${L('تفصيل الأداء حسب','Performance by')}</h2><div class="seg" style="width:fit-content;margin-bottom:10px">${Object.entries(DIM()).map(([k,x])=>`<button type="button" data-dp="${k}" aria-pressed="${k===dp}">${x[0]}</button>`).join('')}</div>${G.length?`<table class="stack"><thead><tr>${[DIM()[dp][0],L('الرحلات','Trips'),L('الطلبات','Orders'),L('الساعات','Hours'),L('متوسط الرحلة','Avg trip'),L('بلا تأخير','Not late'),L('متوسط الفرق','Avg gap'),L('متأخرة','Late'),L('فائتة','Missed')].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${G.slice(0,25).map(g=>`<tr>${[`<b>${esc(g.g)}</b>`,g.n,g.ord,du(g.hrs),du(g.hrs/g.n),g.ok==null?'—':Math.round(g.ok)+'%',g.dev==null?'—':`<span class="${g.dev>TOL?'dn':''}">${sg(g.dev)}</span>`,g.late,g.miss].map((v,i)=>`<td class="n" data-l="${[DIM()[dp][0],L('الرحلات','Trips'),L('الطلبات','Orders'),L('الساعات','Hours'),L('متوسط الرحلة','Avg trip'),L('بلا تأخير','Not late'),L('متوسط الفرق','Avg gap'),L('متأخرة','Late'),L('فائتة','Missed')][i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="m">${L('+ تعني الانتهاء بعد الموعد، و− قبله. النسب المبنية على أقل من 3 رحلات لا تكفي للحكم.','+ means after the planned end, − before it. Rates from fewer than 3 trips are too few to judge.')}</p>`:none(L('لا توجد رحلات في هذه الفترة.','No trips in this period.'))}</section>
+ <section><h2>${L('كم تنتظر الطلبات غير المجدولة','How long orders have waited')}</h2>${un.length?`<div class="lg"><span class="who2 k-miss">${L('عاجل','Urgent')}</span><span class="who2" style="--c:var(--blue)">${L('غير عاجل','Not urgent')}</span></div>${bar(AG.map(([g,x,y])=>[g,[[x,'k-miss'],[y,'']],x+y,g+'\n'+L('عاجل: ','Urgent: ')+x+'\n'+L('غير عاجل: ','Not urgent: ')+y]),Math.max(...AG.map(x=>x[1]+x[2])))}`:none(L('كل الطلبات مجدولة.','All orders are scheduled.'))}</section>
+ <section><h2>${L('فرص الدمج حسب الموقع','Combine by location')}</h2>${[...mg.A.slice(0,8).map(({o,t})=>`<div class="row"><div><b>${L('طلب','Order')} ${esc(o.no)}</b>${L('، ',', ')}${esc(locK(o))}<br><span class="m">${L('يتسع له موعد رحلة','Fits on trip')} ${t.no}${L('، ',', ')}${esc(dl(t.date))}${L('، ',', ')}${rg(t.start,t.end)}</span></div><button type="button" data-join="${esc(t.id)}" data-o="${esc(o.id)}">${L('ضم للرحلة','Add to trip')}</button></div>`),...mg.G.slice(0,6).map(([p,x])=>`<div class="row"><div><b>${esc(p)}</b><br><span class="m">${L('طلبات تنتظر ويمكن جمعها في رحلة: ','Waiting orders for one trip: ')}${esc(and(x.map(o=>o.no)))}</span></div></div>`),...mg.pairs.slice(0,6).map(([x,y,p])=>`<div class="row"><div><b>${esc(p)}</b><br><span class="m">${L(`رحلتا ${x.no} و${y.no} للموقع نفسه يوم ${dl(x.date)}`,`Trips ${x.no} and ${y.no} go to the same place on ${dl(x.date)}`)}</span></div><button type="button" data-trip="${esc(y.id)}">${L('فتح','Open')}</button></div>`)].join('')||none(L('لا توجد فرص دمج الآن.','Nothing to combine right now.'))}</section></div>`}
+/* ---------- supervisors: one shared page, today and the next six days ---------- */
+const DAYS7=()=>Array.from({length:7},(_,i)=>iso(add(new Date(),i))),mine=d=>(byD[d]||[]).filter(t=>t.status!=='draft'&&(!svId||t.sup===svId));
+const tc=n=>lang==='ar'?(n===0?'لا رحلات':n===1?'رحلة واحدة':n===2?'رحلتان':n+(n<11?' رحلات':' رحلة')):n+(n===1?' trip':' trips');
+function times(t){const s=sum(t),f=s?Math.min(1,(t.end-t.start)/s):1;let at=t.start;return t.orderIds.map(i=>{const o=O.get(i),a=at;at+=(o?.dur||0)*f;const r=x=>Math.round(x/5)*5;return[o,r(a),Math.min(t.end,r(at))]})}
+function job(t,flag){return`<article class="jb ${sc(t)}${t.status==='done'?' done':''}"><header><time>${t12(t.start)}</time><span>${L('إلى','to')} ${t12(t.end)}</span><b>${esc(name('supervisors',t.sup)||L('بلا مشرف','Not set'))}</b></header><div>${flag?`<span class="tag">${flag}</span>`:''}<h3>${esc(and([name('dinas',t.dina)||L('بلا دينا','No dina'),name('drivers',t.driver)||L('بلا سائق','No driver'),wk(t.workers)]))}</h3><span class="m">${L('رحلة','Trip')} ${t.no}${L('، المدة ',', ')}${du(t.end-t.start)}</span>${whs(t)?`<p>${esc(whs(t))}</p>`:''}${t.notes?`<p>${esc(t.notes)}</p>`:''}<ul>${times(t).map(([o,a,b])=>o?`<li><b class="n">${esc(o.no)}</b> ${esc(o.desc)}<br><span class="m">${esc(and([t.orderIds.length>1&&rg(a,b),o.loc,name('cats',catOf(o)),o.type].filter(Boolean)))}</span>${o.notes?`<br>${esc(o.notes)}`:''}</li>`:'').join('')}</ul></div></article>`}
+function sup(c){
+ const st=c.scrollTop;if(!ready){c.innerHTML=`<p class="m">${L('جارٍ تحميل البيانات…','Loading…')}</p>`;return}
+ if(svId&&!S.supervisors.some(s=>s.id===svId))svId='';
+ const D=DAYS7(),mn=nowM(),n=D.reduce((s,d)=>s+mine(d).length,0),wait=D.reduce((s,d)=>s+(byD[d]||[]).filter(t=>t.status==='draft'&&(!svId||t.sup===svId)).length,0),x=S.supervisors.find(s=>s.id===svId);
+ c.innerHTML=`<div class="sh"><div><h2>${x?esc(nm(x)):L('جدول المشرفين','Supervisors’ schedule')}</h2><p class="m">${esc(dl(D[0]))} – ${esc(dl(D[6]))}${L('، ',', ')}${tc(n)}</p></div><div class="pick" role="group">${[{id:'',name:'الكل',en:'All'},...S.supervisors].map(s=>`<button type="button" class="${s.id?si(s.id):'all'}" data-sv="${esc(s.id)}" aria-pressed="${s.id===svId}">${esc(nm(s))}</button>`).join('')}</div></div>
+ <div class="wkd">${D.map((d,i)=>`<button type="button" data-jump="${d}" class="${isClosed(d)?'off':''}">${i?dn(pd(d).getDay()).replace(/^ال/,''):L('اليوم','Today')}<b class="n">${pd(d).getDate()}</b><i>${mine(d).slice(0,8).map(t=>`<u class="${sc(t)}"></u>`).join('')}</i></button>`).join('')}</div>
+ ${D.map((d,i)=>{const l=mine(d);return`<section class="dy${i?'':' t0'}" id="day-${d}"><h2>${i?(i===1?L('غدًا، ','Tomorrow, '):''):L('اليوم، ','Today, ')}${esc(dl(d))} <span class="m">${isClosed(d)&&!l.length?L('إجازة / مغلق','Day off'):tc(l.length)}</span></h2>${l.length?`<div class="jg">${l.map(t=>job(t,!i&&t.status==='done'?stat().done:!i&&t.start<=mn&&t.end>mn?L('الآن','Now'):!i&&t.start>mn?L('بعد ','In ')+du(t.start-mn):!i?L('انتهى وقتها','Time passed'):'')).join('')}</div>`:''}</section>`}).join('')}
+ ${wait&&role==='disp'?`<p class="m">${L(`مسودات لا تظهر للمشرفين حتى تُعتمد: ${wait}`,`Drafts hidden from supervisors until approved: ${wait}`)}</p>`:''}
+ <p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">${n?`<button type="button" data-a="cptext">${L('نسخ الجدول نصًا','Copy as text')}</button>`:''}${role==='disp'?`<button type="button" data-a="cplink">${L('نسخ رابط الصفحة','Copy page link')}</button>`:''}</p>`;c.scrollTop=st}
+const svText=()=>DAYS7().filter(d=>mine(d).length).map(d=>dl(d)+'\n'+mine(d).map(t=>rg(t.start,t.end)+L('، ',', ')+and([name('supervisors',t.sup),name('dinas',t.dina),name('drivers',t.driver),wk(t.workers)].filter(Boolean))+'\n'+t.orderIds.map(i=>O.get(i)).filter(Boolean).map(o=>'- '+and([o.no,o.desc,o.loc].filter(Boolean))).join('\n')).join('\n')).join('\n\n');
+const whs=t=>and([t.arrAt!=null&&L('وصلت المستودع ','At warehouse ')+t12(t.arrAt),t.loadAt!=null&&L('انتهى التحميل ','loaded ')+t12(t.loadAt)].filter(Boolean));
+/* ---------- wall screen: today only, one column per supervisor, fits without scrolling ---------- */
+function clock(){const e=$('tvc');if(e)e.textContent=t12(nowM())}
+function today(c){if(!ready){c.innerHTML=`<p style="padding:30px">${L('جارٍ تحميل البيانات…','Loading…')}</p>`;return}
+ const d=iso(new Date()),mn=nowM(),l=(byD[d]||[]).filter(t=>t.status!=='draft'),cols=[...live('supervisors'),...S.supervisors.filter(x=>x.on===false&&l.some(t=>t.sup===x.id))];
+ const card=t=>{const on=t.status!=='done'&&t.start<=mn&&t.end>mn,st=t.status==='done'?stat().done:on?L('الآن','Now'):t.start>mn?L('بعد ','In ')+du(t.start-mn):L('انتهى وقتها','Time passed'),os=t.orderIds.map(i=>O.get(i)).filter(Boolean);return`<article class="${t.status==='done'?'fin':on?'on':''}"><time>${t12(t.start)}</time><i>${L('إلى','to')} ${t12(t.end)}</i><b>${esc(and([...new Set(os.map(locK).filter(Boolean))])||os[0]?.desc||'')}</b><span>${esc(and([name('dinas',t.dina),name('drivers',t.driver)].filter(Boolean)))}</span><span>${esc(and([wk(t.workers),L('طلب ','Order ')+os.map(o=>o.no).join(L('، ',', '))]))}</span><em>${st}</em></article>`};
+ c.innerHTML=`<header><div><b id="tvc" class="n">${t12(mn)}</b><span>${esc(dl(d))}</span></div><div class="tot">${isClosed(d)&&!l.length?L('يوم إجازة','Day off'):`${L('رحلات اليوم','Trips today')} <b class="n">${l.length}</b>`}</div><button type="button" data-a="full">${L('ملء الشاشة','Full screen')}</button></header>
+ <div class="tvg" style="--k:${cols.length||1}">${cols.map(x=>{const m=l.filter(t=>t.sup===x.id);return`<section class="${si(x.id)}"><h2>${esc(nm(x))}<b class="n">${m.length}</b></h2><div>${m.map(card).join('')||`<p>${L('لا رحلات اليوم','No trips today')}</p>`}</div></section>`}).join('')}</div>`;
+ const g=c.querySelector('.tvg');if(innerWidth>720){let f=Math.max(13,Math.min(30,c.clientWidth/62));g.style.fontSize=f+'px';while(f>11&&[...g.querySelectorAll('section>div')].some(e=>e.scrollHeight>e.clientHeight+1)){f-=.5;g.style.fontSize=f+'px'}}else g.style.fontSize='17px'}
+setInterval(()=>{if(role&&page==='tv')clock()},5000);addEventListener('fullscreenchange',()=>render());
+/* ---------- warehouse keeper: arrival and end of loading ---------- */
+let whD=null;
+function store(c){const st=c.scrollTop;if(!ready){c.innerHTML=`<p class="m">${L('جارٍ تحميل البيانات…','Loading…')}</p>`;return}
+ const tod=iso(new Date()),d=whD||tod,l=(byD[d]||[]).filter(t=>t.status!=='draft'),can=level,G=[[L('بانتظار الوصول','Waiting to arrive'),t=>t.arrAt==null&&t.loadAt==null],[L('قيد التحميل','Loading'),t=>t.arrAt!=null&&t.loadAt==null],[L('انتهى التحميل','Loaded'),t=>t.loadAt!=null]].map(([n,f])=>[n,l.filter(f)]);
+ const step=(t,k,n,ok)=>`<div class="stp${t[k]!=null?' ok':''}"><span>${n}</span>${t[k]!=null?`<b class="n">${t12(t[k])}</b>`:can&&d===tod?`<button type="button" class="main" data-log="${k}" data-id="${esc(t.id)}"${ok?'':' disabled'}>${k==='arrAt'?L('وصلت الآن','Arrived now'):L('انتهى الآن','Finished now')}</button>`:'<b>—</b>'}</div>`;
+ const card=t=>{const os=t.orderIds.map(i=>O.get(i)).filter(Boolean);return`<article class="jb ${sc(t)}"><header><time>${t12(t.start)}</time><span>${L('رحلة','Trip')} ${t.no}</span><b>${esc(name('supervisors',t.sup)||'—')}</b></header><div><h3>${esc(and([name('dinas',t.dina)||L('بلا دينا','No dina'),name('drivers',t.driver)||L('بلا سائق','No driver')]))}</h3><ul>${os.map(o=>`<li><b class="n">${esc(o.no)}</b> ${esc(o.desc)}<br><span class="m">${esc(and([o.type,o.loc].filter(Boolean)))}</span></li>`).join('')}</ul><div class="stps">${step(t,'arrAt',L('الوصول إلى المستودع','Reached warehouse'),1)}${step(t,'loadAt',L('انتهاء التحميل','Loading finished'),t.arrAt!=null)}</div>${t.arrAt!=null&&t.loadAt!=null?`<p class="m">${L('مدة التحميل ','Loading time ')}${du(t.loadAt-t.arrAt)}</p>`:''}${can?`<button type="button" data-a="whed" data-id="${esc(t.id)}">${L('تعديل الأوقات','Edit times')}</button>`:''}</div></article>`};
+ c.innerHTML=`<div class="sh"><div><h2>${L('المستودع','Warehouse')}</h2><p class="m">${d===tod?L('اليوم، ','Today, '):''}${esc(dl(d))}${L('، ',', ')}${tc(l.length)}</p></div><div class="nav"><button type="button" data-wd="${iso(add(pd(d),-1))}" aria-label="${L('اليوم السابق','Previous day')}">${L('›','‹')}</button><button type="button" data-wd="${tod}">${L('اليوم','Today')}</button><button type="button" data-wd="${iso(add(pd(d),1))}" aria-label="${L('اليوم التالي','Next day')}">${L('‹','›')}</button></div></div>
+ ${l.length?G.map(([n,x],i)=>`<section class="dy${i?'':' t0'}"><h2>${n} <span class="m">${x.length}</span></h2>${x.length?`<div class="jg">${x.map(card).join('')}</div>`:''}</section>`).join(''):`<p style="font-size:19px;margin:28px 0">${isClosed(d)?L('يوم إجازة.','Day off.'):L('لا توجد رحلات معتمدة في هذا اليوم.','No approved trips on this day.')}</p>`}`;c.scrollTop=st}
+function logTime(id,p){const t=T.get(id);if(!t)return;const a=p.arrAt!==undefined?p.arrAt:t.arrAt,b=p.loadAt!==undefined?p.loadAt:t.loadAt;if(a!=null&&b!=null&&b<a)return toast(L('وقت انتهاء التحميل يجب أن يكون بعد وقت الوصول.','Loading must finish after the trip arrives.'),1);if(a==null&&b!=null)return toast(L('سجّل وقت الوصول أولًا.','Record the arrival first.'),1);
+ return commit([{c:'trips',id,a:t,b:{...t,...p}}],L(`رحلة ${t.no}: `,`Trip ${t.no}: `)+(whs({...t,...p})||L('حُذفت الأوقات','times cleared'))+'.')}
+function editTimes(id){const t=T.get(id);if(!t)return;show(L('أوقات رحلة ','Times for trip ')+t.no,`<div class="f">${fld(L('الوصول إلى المستودع','Reached warehouse'),`<input type="time" id="w-arr" value="${t.arrAt==null?'':hm(t.arrAt)}">`)}${fld(L('انتهاء التحميل','Loading finished'),`<input type="time" id="w-load" value="${t.loadAt==null?'':hm(t.loadAt)}">`)}</div>`,`<button class="main">${L('حفظ','Save')}</button>`,{k:'wh',id})}
+/* read-only details for the manager */
+const kv=l=>`<dl class="kv">${l.filter(x=>x[1]||x[1]===0).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+function viewTrip(t){const r=res(t),e=check(t).E;show(L('رحلة ','Trip ')+t.no,`${e.length&&t.status!=='done'?`<ul class="msgs">${e.map(x=>`<li class="e">${esc(x)}</li>`).join('')}</ul>`:''}${kv([[L('الحالة','Status'),stat()[t.status]+(r?L('، ',', ')+RES()[r]:'')],[L('التاريخ','Date'),dl(t.date)],[L('الوقت','Time'),rg(t.start,t.end)+' ('+du(t.end-t.start)+')'],[L('الوصول إلى المستودع','Reached warehouse'),t.arrAt==null?'':t12(t.arrAt)],[L('انتهاء التحميل','Loading finished'),t.loadAt==null?'':t12(t.loadAt)],[L('الانتهاء الفعلي','Actual end'),t.aEnd==null?'':t12(t.aEnd)],[kl('supervisors'),name('supervisors',t.sup)||L('غير محدد','Not set')],[kl('dinas'),name('dinas',t.dina)||L('غير محدد','Not set')],[kl('drivers'),name('drivers',t.driver)||L('غير محدد','Not set')],[L('العمال','Workers'),t.workers],[L('ملاحظات','Notes'),t.notes]])}<h3>${L('الطلبات','Orders')} (${t.orderIds.length})</h3>${times(t).map(([o,a,b])=>o?`<div class="row"><div><b class="n">${esc(o.no)}</b> ${esc(o.desc)}<br><span class="m">${esc(and([rg(a,b),o.loc,wk(o.workers)].filter(Boolean)))}</span></div><button type="button" data-order="${esc(o.id)}">${L('فتح','Open')}</button></div>`:'').join('')}`,'',{k:'view'})}
+function viewOrder(o){const t=trip(o);show(L('طلب ','Order ')+o.no,`${kv([[L('المرحلة','Stage'),STG().find(x=>x[0]===stage(o))[1]],[L('الوصف','Description'),o.desc],[L('الموقع','Location'),o.loc],[L('نوع العملية','Type'),name('cats',catOf(o))],[L('المواد أو الخدمة','Materials or service'),o.type],[L('الأولوية','Priority'),pri()[o.pri]],[L('المدة المتوقعة','Expected time'),du(o.dur)],[L('العمال','Workers'),o.workers],[L('تاريخ الطلب','Order date'),o.date?dl(o.date):''],[L('ملاحظات','Notes'),o.notes],[L('الموعد','When'),t?dl(t.date)+L('، ',', ')+rg(t.start,t.end):L('لم يُجدول بعد','Not scheduled yet')]])}`,t?`<button type="button" data-trip="${esc(t.id)}">${L('فتح الرحلة','Open trip')}</button>`:'',{k:'view'})}
+function listTrips(k){const l=inR(...span()).filter(t=>res(t)===k);show(RES()[k]+' ('+l.length+')',l.map(t=>`<div class="row"><div><b>${L('رحلة','Trip')} ${t.no}</b>${L('، ',', ')}${esc(dl(t.date))}<br><span class="m">${esc(and([rg(t.start,t.end),t.aEnd!=null&&L('انتهت ','ended ')+t12(t.aEnd),name('supervisors',t.sup)].filter(Boolean)))}</span></div><button type="button" data-trip="${esc(t.id)}">${L('فتح','Open')}</button></div>`).join('')||`<p class="m">${L('لا توجد رحلات.','No trips.')}</p>`,'',{k:'view'})}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast(L('تم النسخ.','Copied.'))}catch{show(L('انسخ النص','Copy the text'),`<textarea rows="12" id="cp" readonly>${esc(s)}</textarea>`,'',{k:'cp'});$('cp').select()}}
+/* ---------- drag & drop ---------- */
+let down=null,noClick=0,drag0='',drag0k='';
+const clearMarks=()=>{document.querySelectorAll('.ghost').forEach(x=>x.remove());document.querySelectorAll('.over,.drop').forEach(x=>x.classList.remove('over','drop','no'))};
+addEventListener('pointerdown',e=>{if(e.button||$('dlg').open||!writer||page!=='board')return;const g=e.target.closest('[data-grip]'),o=e.target.closest('[data-order]'),t=e.target.closest('.trip,.chip');if(!g&&!o&&!t)return;
+ const it=g?{k:'size',id:g.dataset.grip}:o?{k:'order',id:o.dataset.order}:{k:'trip',id:t.dataset.trip};
+ if(it.k!=='order'&&T.get(it.id)?.status==='done')return;if(it.k==='order'&&!O.has(it.id))return;
+ const r=t?.getBoundingClientRect();down={it,x:e.clientX,y:e.clientY,p:e.pointerId,off:g?e.clientY-r.bottom:t&&!o?e.clientY-r.top:0,touch:e.pointerType==='touch'};
+ if(down.touch)down.tm=setTimeout(()=>{if(down)begin(down.x,down.y)},it.k==='size'?0:320)});
+function begin(x,y){drag=down.it;drag.off=down.off;const t=T.get(drag.id),o=O.get(drag.id);$('tip').hidden=true;$('fly').textContent=drag.k==='order'?L('طلب ','Order ')+o.no:L('رحلة ','Trip ')+t?.no;$('fly').hidden=drag.k==='size';document.body.style.cursor=drag.k==='size'?'ns-resize':'grabbing';try{document.documentElement.setPointerCapture(down.p)}catch{}move(x,y)}
+addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.p)return;const d=Math.hypot(e.clientX-down.x,e.clientY-down.y);
+ if(!drag){if(down.touch){if(d>10){clearTimeout(down.tm);down=null}}else if(d>(down.it.k==='size'?1:5))begin(e.clientX,e.clientY);return}move(e.clientX,e.clientY)});
+addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>{if(down?.touch||drag)e.preventDefault()});
+let last=null,raf=0;
+function move(x,y){last=[x,y];const f=$('fly');f.style.top=y+14+'px';f.style.left=Math.max(4,Math.min(innerWidth-f.offsetWidth-4,x-f.offsetWidth/2))+'px';clearMarks();drag.to=target(x,y);if(!raf)raf=requestAnimationFrame(scroll)}
+function scroll(){raf=0;if(!drag||!last)return;const c=$('cal'),r=c.getBoundingClientRect(),[x,y]=last;let dx=0,dy=0;
+ if(y>r.top&&y<=r.bottom){if(y<r.top+(drag.k==='size'?30:70))dy=-8;else if(y>r.bottom-30)dy=8;if(drag.k!=='size'){if(x<r.left+36)dx=-10;else if(x>r.right-36)dx=10}}
+ const a=c.scrollTop,b=c.scrollLeft;c.scrollTop+=dy;c.scrollLeft+=dx;if(a!==c.scrollTop||b!==c.scrollLeft)move(x,y)}
+const left=(d,a,b,ex)=>S.maxWorkers-peak((byD[d]||[]).filter(t=>t.id!==ex),t=>t.workers,a,b);
+function target(x,y){
+ const el=document.elementFromPoint(x,y);
+ if(drag.k==='size'){const t=T.get(drag.id),te=document.querySelector(`.trip[data-trip="${CSS.escape(drag.id)}"]`);if(!t||!te)return null;
+  const col=te.parentElement,st=Math.min(15,S.slot),v=G.g0+(y-drag.off-col.getBoundingClientRect().top)/G.px,b={...t,end:Math.max(t.start+st,Math.min(Math.max(S.end,t.start+st),t.start+Math.round((v-t.start)/st)*st))},r=check(b).E[0],h=(b.end-b.start)*G.px;
+  te.style.height=h+'px';const g=document.createElement('div');g.className='ghost'+(r?' no':'');g.style.cssText=`top:${te.style.top};height:${h}px;inset-inline:auto;inset-inline-start:${te.style.insetInlineStart};width:${te.style.width};display:flex;align-items:end;white-space:nowrap`;
+  const sp=document.createElement('span');sp.textContent=r||`${t12(b.end)} (${du(b.end-b.start)})`;if(r)g.style.whiteSpace='normal';g.append(sp);col.append(g);return{f:()=>moveTrip(t,b)}}
+ if(!el)return null;
+ if(drag.k==='order'){const o=O.get(drag.id);
+  if(el.closest('#list')){$('list').classList.add('drop');return{f:()=>release(o.id)}}
+  const te=el.closest('.trip,.chip');if(te){te.classList.add('over');const t=T.get(te.dataset.trip);if(!t)return null;const r=withOrder(o.id,joined(t,o));$('fly').textContent=r.err||L(`طلب ${o.no} مع رحلة ${t.no}`,`Order ${o.no} into trip ${t.no}`);return{f:()=>joinTrip(o.id,t.id)}}
+  $('fly').textContent=L('طلب ','Order ')+o.no}
+ const dy=el.closest('[data-day]'),day=dy?.dataset.day;if(!day)return null;
+ if(!dy.classList.contains('dc')){dy.classList.add('drop');
+  if(drag.k==='order'){const r=firstFit(drag.id,day);if(r.err)dy.classList.add('no');$('fly').textContent=r.err||and([dl(day),t12(r.s)]);return{f:()=>r.err?toast(r.err,1):newTrip(drag0,day,r.s)}}
+  const t=T.get(drag.id),b={...t,date:day},r=check(b);if(r.E.length)dy.classList.add('no');$('fly').textContent=r.E[0]||dl(day);return{f:()=>moveTrip(t,b)}}
+ const top=dy.getBoundingClientRect().top,snap=v=>Math.round((v-S.start)/S.slot)*S.slot+S.start,at=p=>G.g0+(p-top)/G.px;let b,r;
+ if(drag.k==='order'){const o=O.get(drag.id),len=Math.min(o.dur,S.end-S.start);let s=S.start+Math.floor((at(y)-S.start)/S.slot)*S.slot;b=fresh(o,day,Math.max(S.start,Math.min(s,S.end-len)));r=withOrder(o.id,b).err}
+ else{const t=T.get(drag.id),len=t.end-t.start,s=Math.max(S.start,Math.min(snap(at(y-drag.off)),S.end-len));b={...t,date:day,start:s,end:s+len};r=check(b).E[0]}
+ const g=document.createElement('div');g.className='ghost'+(r?' no':'');g.style.cssText=`top:${(b.start-G.g0)*G.px}px;height:${(b.end-b.start)*G.px}px`;
+ const sp=document.createElement('span');sp.textContent=r||and([rg(b.start,b.end),L('المتاح ','available ')+wk(left(day,b.start,b.end,b.id))]);g.append(sp);dy.append(g);
+ return{f:()=>drag0k==='order'?(r?toast(r,1):newTrip(drag0,day,b.start)):moveTrip(T.get(drag0),b)}}
+function finish(ok){clearTimeout(down?.tm);const d=drag;down=null;if(!d)return;drag=null;last=null;$('fly').hidden=true;document.body.style.cursor='';clearMarks();noClick=Date.now();drag0=d.id;drag0k=d.k;if(ok&&d.to)d.to.f();if(dirty||d.k==='size')render()}
+addEventListener('pointerup',e=>{if(down&&e.pointerId===down.p)finish(true)});addEventListener('pointercancel',()=>finish(false));
+/* tooltips */
+const tip=(e,x,y)=>{const p=$('tip');p.textContent=e.dataset.tip;p.hidden=false;p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,x-p.offsetWidth/2))+'px';p.style.top=(y-p.offsetHeight-14<4?y+18:y-p.offsetHeight-14)+'px'};
+addEventListener('pointermove',e=>{const h=!drag&&e.target.closest?.('[data-tip]');h?tip(h,e.clientX,e.clientY):$('tip').hidden=true});
+addEventListener('focusin',e=>{const h=e.target.closest?.('[data-tip]');if(h&&h.matches(':focus-visible')){const r=h.getBoundingClientRect();tip(h,r.left+r.width/2,r.top)}else $('tip').hidden=true});
+/* ---------- dialogs ---------- */
+function show(title,body,foot,o={}){dlg=o;$('dt').textContent=title;$('db').innerHTML=body;$('dfoot').innerHTML=foot;$('dfoot').hidden=!foot;if(!$('dlg').open)$('dlg').showModal();$('db').scrollTop=0}
+const close=()=>$('dlg').close();$('dx').onclick=close;
+$('dlg').addEventListener('close',()=>{dlg=null;document.body.append($('toast'))});
+$('dlg').addEventListener('mousedown',e=>{if(e.target===$('dlg'))close()});
+const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([k,l])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const fld=(l,h,w)=>`<label class="${w?'w':''}">${l}${h}</label>`;
+function openTrip(id){const t=T.get(id);if(!t||role==='sup'||role==='wh')return;if(!writer)return viewTrip(t);drawTrip({...t,orderIds:[...t.orderIds]},t)}
+function drawTrip(d,orig){
+ const res=k=>{const f=KIND[k],busy=new Map((byD[d.date]||[]).filter(x=>x.id!==d.id&&lap(x,d)).map(x=>[x[f],x.no]));return[['',L('غير محدد','Not set')],...S[k].filter(x=>x.on!==false||x.id===d[f]).map(x=>[x.id,nm(x)+(busy.has(x.id)?L(` (مشغول، رحلة ${busy.get(x.id)})`,` (busy, trip ${busy.get(x.id)})`):'')])]};
+ const un=unsched().filter(o=>!d.orderIds.includes(o.id)),back=orig.orderIds.filter(i=>!d.orderIds.includes(i)&&O.has(i)).map(i=>O.get(i)),ok=!isNaN(d.start)&&!isNaN(d.end);
+ show(L('رحلة ','Trip ')+d.no,`<ul class="msgs" id="tm"></ul><div class="f">
+ ${fld(L('التاريخ','Date'),`<input type="date" id="t-date" value="${esc(d.date)}">`,1)}
+ ${fld(L('البداية','Start'),`<input type="time" id="t-start" value="${ok?hm(d.start):''}">`)}${fld(L('النهاية','End'),`<input type="time" id="t-end" value="${ok?hm(d.end):''}">`)}
+ ${fld(L('المشرف المسؤول','Supervisor'),sel('t-sup',res('supervisors'),d.sup))}${fld(L('عدد العمال','Workers'),`<input type="number" id="t-workers" min="0" inputmode="numeric" value="${d.workers}">`)}
+ ${fld(kl('dinas'),sel('t-dina',res('dinas'),d.dina))}${fld(kl('drivers'),sel('t-driver',res('drivers'),d.driver))}
+ <div class="w"><button type="button" data-a="auto">${L('تعيين المتاح تلقائيًا','Assign whoever is free')}</button></div></div>
+ <h3>${L('الطلبات','Orders')} (${d.orderIds.length})</h3>${times(ok?d:{...d,start:0,end:0}).map(([o,a,b],n)=>`<div class="row"><div><b class="n">${esc(o?.no||'؟')}</b> ${esc(o?.desc||'')}<br><span class="m n">${esc(and([ok&&rg(a,b),o?.loc,wk(o?.workers||0)].filter(Boolean)))}</span></div><button type="button" data-a="up" data-i="${n}"${n?'':' disabled'} aria-label="${L('تقديم الطلب','Move up')}">▲</button><button type="button" data-a="rm" data-i="${n}">${L('إزالة','Remove')}</button></div>`).join('')}
+ ${un.length+back.length?`<div class="row"><div>${sel('t-add',[['',L('إضافة طلب غير مجدول','Add an unscheduled order')],...[...back,...un].map(o=>[o.id,and([o.no,o.desc].filter(Boolean))])],'')}</div></div>`:''}
+ <div class="f" style="margin-top:18px">${fld(L('حالة الرحلة','Trip status'),sel('t-status',Object.entries(stat()),d.status))}${fld(L('وقت الانتهاء الفعلي','Actual end time'),`<input type="time" id="t-aend" value="${d.aEnd==null?'':hm(d.aEnd)}">`)}${fld(L('الوصول إلى المستودع','Reached warehouse'),`<input type="time" id="t-arr" value="${d.arrAt==null?'':hm(d.arrAt)}">`)}${fld(L('انتهاء التحميل','Loading finished'),`<input type="time" id="t-load" value="${d.loadAt==null?'':hm(d.loadAt)}">`)}${fld(L('ملاحظات للمشرف','Notes for the supervisor'),`<textarea id="t-notes" rows="2">${esc(d.notes)}</textarea>`,1)}</div>`,
+ `<button class="main" id="tsave">${L('حفظ','Save')}</button><button type="button" data-a="approve">${L('حفظ واعتماد','Save and approve')}</button>${['ok','run'].includes(orig.status)&&orig.date===iso(new Date())&&orig.start<=nowM()?`<button type="button" data-a="fin">${L('انتهت الآن','Finished now')}</button>`:''}<button type="button" class="risk" data-a="deltrip">${L('حذف الرحلة','Delete trip')}</button>`,{k:'trip',d,orig});tripMsgs()}
+function readTrip(){const d=dlg.d;d.date=$('t-date').value;d.start=mh($('t-start').value);d.end=mh($('t-end').value);d.dina=$('t-dina').value;d.driver=$('t-driver').value;d.sup=$('t-sup').value;d.workers=Math.max(0,Math.round(+$('t-workers').value||0));d.status=$('t-status').value;const ae=mh($('t-aend').value);if(!isNaN(ae))d.aEnd=ae;else if(d.aEnd!=null)d.aEnd=null;for(const[i,k]of[['t-arr','arrAt'],['t-load','loadAt']]){const v=mh($(i).value);if(!isNaN(v))d[k]=v;else if(d[k]!=null)d[k]=null}d.notes=$('t-notes').value;return d}
+function tripMsgs(){const d=dlg.d,r=check(d),m=missing(d);$('tm').innerHTML=r.E.map(x=>`<li class="e">${esc(x)}</li>`).join('')+r.W.map(x=>`<li>${esc(x)}</li>`).join('')+(d.status==='done'&&d.aEnd==null?`<li>${L('سجّل وقت الانتهاء الفعلي لتدخل الرحلة في التحليلات.','Record the actual end time so the trip counts in the analytics.')}</li>`:'')+(m.length?`<li>${L('لم يُحدد بعد: ','Not set yet: ')}${and(m)}.</li>`:!r.E.length&&!r.W.length?`<li class="k">${L('البيانات مكتملة ولا توجد تعارضات.','Complete, with no conflicts.')}</li>`:'');$('tsave').disabled=r.E.length>0;document.querySelector('[data-a=approve]').disabled=r.E.length>0||m.length>0||d.status!=='draft'}
+function saveTrip(){const{d,orig}=dlg,r=check(d);if(r.E.length)return tripMsgs();
+ if(!T.has(d.id)){close();return toast(L('حُذفت هذه الرحلة من مستخدم آخر.','Someone else deleted this trip.'),1)}
+ if(!d.orderIds.length)return delTrip(d.id);
+ if(d.status!=='draft'&&missing(d).length)return toast(L('لا تُعتمد الرحلة قبل تحديد: ','Set these before approving: ')+and(missing(d))+'.',1);
+ const now=T.get(d.id),b={...now};for(const k in d)if(JSON.stringify(d[k])!==JSON.stringify(orig[k]))b[k]=d[k];
+ const r2=check(b);if(r2.E.length)return toast(r2.E[0],1);
+ close();commit([{c:'trips',id:d.id,a:now,b}],L(`حُفظت رحلة ${d.no}.`,`Trip ${d.no} saved.`))}
+function delTrip(id){const t=T.get(id);close();if(t)commit([{c:'trips',id,a:t,b:null}],L(`حُذفت رحلة ${t.no} وعادت طلباتها إلى غير المجدولة.`,`Trip ${t.no} deleted. Its orders are unscheduled.`))}
+const ofields=(o,p)=>`<div class="f">
+ ${fld(L('رقم الطلب','Order number'),`<input id="${p}-no" value="${esc(o.no)}">`)}${fld(L('الأولوية','Priority'),sel(p+'-pri',pri().map((x,i)=>[i,x]),o.pri))}
+ ${fld(L('وصف مختصر','Short description'),`<input id="${p}-desc" value="${esc(o.desc)}">`,1)}${fld(L('الموقع','Location'),`<input id="${p}-loc" value="${esc(o.loc)}">`,1)}
+ ${fld(L('نوع العملية','Operation type'),sel(p+'-cat',S.cats.map(c=>[c.id,nm(c)]),catOf(o)))}${fld(L('المواد أو الخدمة','Materials or service'),`<input id="${p}-type" value="${esc(o.type)}">`)}
+ ${fld(L('المدة المتوقعة (دقيقة)','Expected time (min)'),`<input id="${p}-dur" type="number" min="5" step="5" inputmode="numeric" value="${o.dur}">`)}${fld(L('عدد العمال','Workers'),`<input id="${p}-workers" type="number" min="0" inputmode="numeric" value="${o.workers}">`)}
+ ${fld(L('تاريخ الطلب','Order date'),`<input id="${p}-date" type="date" value="${esc(o.date)}">`,1)}${fld(L('ملاحظات','Notes'),`<textarea id="${p}-notes" rows="2">${esc(o.notes)}</textarea>`,1)}</div>`;
+const blank=()=>({no:'',desc:'',loc:'',date:iso(new Date()),dur:120,workers:4,type:'',cat:S.cats[0]?.id,pri:2,notes:''});
+function openOrder(id){const o=O.get(id);if(!o||role==='sup'||role==='wh')return;if(!writer)return viewOrder(o);const t=T.get(where.get(id));
+ show(L('طلب ','Order ')+o.no,`<ul class="msgs"><li class="k">${t?esc(L(`مجدول في رحلة ${t.no}، ${dl(t.date)}، ${rg(t.start,t.end)}. الحالة: ${stat()[t.status]}.`,`On trip ${t.no}, ${dl(t.date)}, ${rg(t.start,t.end)}. Status: ${stat()[t.status]}.`)):L('الحالة: غير مجدول','Status: unscheduled')}</li></ul>${ofields(o,'o')}
+ ${t?'':`<h3>${L('جدولة بدون سحب','Schedule without dragging')}</h3><div class="f">${fld(L('اليوم','Day'),`<input type="date" id="o-day" value="${selDay||iso(new Date())}">`)}${fld(L('البداية','Start'),`<input type="time" id="o-start" value="${hm(S.start)}">`)}<div class="w"><button type="button" data-a="sched">${L('إنشاء رحلة','Create trip')}</button></div></div>`}`,
+ `<button class="main">${L('حفظ','Save')}</button>${t?`<button type="button" data-a="gotrip">${L('فتح الرحلة','Open trip')}</button><button type="button" data-a="unsched">${L('إلغاء الجدولة','Unschedule')}</button>`:''}<button type="button" class="risk" data-a="delorder">${L('حذف الطلب','Delete order')}</button>`,{k:'order',id})}
+/* click an empty time: order and trip in one form */
+function newSlot(date,start){if(!writer)return;if(isClosed(date))return toast(check({id:'',date,start:S.start,end:S.end,orderIds:[],workers:0,status:'draft'}).E[0],1);
+ start=Math.max(S.start,Math.min(start,S.end-Math.min(30,S.slot)));const b=blank(),d={id:uid(),no:nextNo(),date,start,end:Math.min(S.end,start+120),orderIds:[],dina:'',driver:'',sup:flt.sup||'',workers:b.workers,status:'draft',notes:''};
+ show(L('طلب جديد في الجدول','New scheduled order'),`<ul class="msgs" id="tm"></ul><div class="f">
+ ${fld(L('اليوم','Day'),`<input type="date" id="s-day" value="${date}">`,1)}${fld(L('من الساعة','From'),`<input type="time" id="s-start" value="${hm(d.start)}">`)}${fld(L('إلى الساعة','To'),`<input type="time" id="s-end" value="${hm(d.end)}">`)}
+ ${fld(L('رقم الطلب','Order number'),`<input id="s-no" list="s-list" autocomplete="off" placeholder="${L('رقم جديد أو غير مجدول','New or unscheduled number')}"><datalist id="s-list">${unsched().map(o=>`<option value="${esc(o.no)}">${esc(and([o.desc,o.loc].filter(Boolean)))}</option>`).join('')}</datalist>`)}${fld(L('نوع العملية','Operation type'),sel('s-cat',S.cats.map(c=>[c.id,nm(c)]),b.cat))}
+ ${fld(L('وصف مختصر','Short description'),'<input id="s-desc">',1)}${fld(L('الموقع','Location'),'<input id="s-loc">')}${fld(L('المواد أو الخدمة','Materials or service'),'<input id="s-type">')}
+ ${fld(kl('supervisors'),'<select id="s-sup"></select>')}${fld(kl('drivers'),'<select id="s-driver"></select>')}${fld(kl('dinas'),'<select id="s-dina"></select>')}${fld(L('عدد العمال','Workers'),`<input type="number" id="s-workers" min="0" inputmode="numeric" value="${b.workers}">`)}
+ <div class="w"><button type="button" data-a="sauto">${L('تعيين المتاح تلقائيًا','Assign whoever is free')}</button></div>
+ ${fld(L('الأولوية','Priority'),sel('s-pri',pri().map((x,i)=>[i,x]),2),1)}${fld(L('ملاحظات للمشرف','Notes for the supervisor'),'<textarea id="s-notes" rows="2"></textarea>',1)}</div>`,
+ `<button class="main" id="ssave">${L('حفظ','Save')}</button><button type="button" id="sok" data-a="slotok">${L('حفظ واعتماد','Save and approve')}</button>`,{k:'slot',d,old:null});slotSync();$('s-no').focus()}
+function slotSync(){const d=dlg.d,v=i=>$('s-'+i).value,no=dig(v('no').trim()),was=dlg.old;let o=[...O.values()].find(x=>x.no===no)||null,used=null;if(o&&where.has(o.id)){used=o;o=null}
+ if(o&&o.id!==was?.id){for(const k of['desc','loc','type','workers'])$('s-'+k).value=o[k]??'';$('s-cat').value=catOf(o);$('s-pri').value=o.pri;const st=mh(v('start'));if(!isNaN(st))$('s-end').value=hm(Math.min(S.end,st+o.dur))}
+ dlg.old=o;Object.assign(d,{date:v('day'),start:mh(v('start')),end:mh(v('end')),workers:Math.max(0,Math.round(+v('workers')||0)),notes:v('notes'),orderIds:o?[o.id]:[]});
+ for(const k in KIND){const f=KIND[k],e=$('s-'+f),busy=new Map((byD[d.date]||[]).filter(x=>lap(x,d)).map(x=>[x[f],x.no]));if(e.options.length)d[f]=e.value;e.innerHTML=[['',L('غير محدد','Not set')],...live(k).map(x=>[x.id,nm(x)+(busy.has(x.id)?L(` (مشغول، رحلة ${busy.get(x.id)})`,` (busy, trip ${busy.get(x.id)})`):'')])].map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');e.value=d[f]}
+ const c=check(d),m=missing(d).filter(x=>x!==L('الطلبات','Orders'));if(used)c.E.unshift(L(`الطلب ${no} مجدول في رحلة ${trip(used).no}، ${dl(trip(used).date)}.`,`Order ${no} is already on trip ${trip(used).no}, ${dl(trip(used).date)}.`));
+ const W=o?c.W:c.W.filter(()=>1);dlg.bad=c.E;$('tm').innerHTML=c.E.map(x=>`<li class="e">${esc(x)}</li>`).join('')+W.map(x=>`<li>${esc(x)}</li>`).join('')+(o?`<li class="k">${L('طلب موجود غير مجدول، وحُمّلت بياناته.','Existing unscheduled order; its details are filled in.')}</li>`:'')+(m.length?`<li>${L('للاعتماد حدد: ','To approve, set: ')}${and(m)}.</li>`:'');
+ $('ssave').disabled=c.E.length>0;$('sok').disabled=c.E.length>0||m.length>0}
+function slotSave(ok){slotSync();if(dlg.bad.length)return;const v=i=>$('s-'+i).value.trim(),no=dig(v('no')),d=dlg.d,a=dlg.old?O.get(dlg.old.id):null;if(!no){$('s-no').focus();return toast(L('أدخل رقم الطلب.','Enter the order number.'),1)}
+ const o={...(a||{date:iso(new Date()),notes:''}),id:a?.id||uid(),no,desc:v('desc'),loc:v('loc'),type:v('type'),cat:v('cat'),pri:+v('pri'),dur:d.end-d.start,workers:d.workers},t={...d,orderIds:[o.id],status:ok?'ok':'draft'};
+ close();commit([{c:'orders',id:o.id,a,b:o},{c:'trips',id:t.id,a:null,b:t}],L(`جُدول الطلب ${no} في رحلة ${t.no}`,`Order ${no} is on trip ${t.no}`)+(ok?L(' واعتُمدت.',', approved.'):L('، وهي مسودة بانتظار الاعتماد.',', saved as a draft.')))}
+/* hint under the pointer */
+const plus=document.createElement('div');plus.className='plus';
+const slotAt=(c,y)=>Math.max(S.start,Math.min(S.start+Math.floor((G.g0+(y-c.getBoundingClientRect().top)/G.px-S.start)/S.slot)*S.slot,S.end-Math.min(30,S.slot)));
+$('cal').addEventListener('pointermove',e=>{const c=e.target;if(e.pointerType!=='mouse'||drag||down||!writer||!c.classList?.contains('dc')||c.classList.contains('off'))return plus.remove();const s=slotAt(c,e.clientY);plus.textContent='+ '+t12(s);plus.style.cssText=`top:${(s-G.g0)*G.px}px;height:${S.slot*G.px}px`;if(plus.parentElement!==c)c.append(plus)});
+$('cal').addEventListener('pointerleave',()=>plus.remove());
+function saveOrder(p,id,quiet){const v=k=>$(p+'-'+k).value.trim(),no=dig(v('no')),dur=Math.round(+v('dur'));
+ if(!no){$(p+'-no').focus();return toast(L('أدخل رقم الطلب.','Enter the order number.'),1)}if([...O.values()].some(x=>x.no===no&&x.id!==id)){$(p+'-no').focus();return toast(L(`الطلب ${no} موجود مسبقًا.`,`Order ${no} already exists.`),1)}if(!(dur>0))return toast(L('أدخل مدة صحيحة بالدقائق.','Enter a valid time in minutes.'),1);
+ const a=O.get(id)||null,o={...(a||{}),id:id||uid(),no,dur,desc:v('desc'),loc:v('loc'),cat:v('cat'),type:v('type'),pri:+v('pri'),workers:Math.max(0,Math.round(+v('workers')||0)),date:v('date'),notes:v('notes')};
+ if(JSON.stringify(a)!==JSON.stringify(o)&&!commit([{c:'orders',id:o.id,a,b:o}],quiet?'':a?L(`حُفظ الطلب ${no}.`,`Order ${no} saved.`):L(`أضيف الطلب ${no}.`,`Order ${no} added.`)))return null;return o}
+/* new-order page: built once, so typing is never lost to a redraw */
+function addPage(c){const key=lang+JSON.stringify(S.cats);
+ if(c.dataset.k!==key){const was=[...c.querySelectorAll('form [id]')].map(e=>[e.id,e.value]);c.dataset.k=key;
+  c.innerHTML=`<div class="two"><form id="af" novalidate><h2>${L('إضافة طلب جديد','Add a new order')}</h2>${ofields(blank(),'n')}<div class="go"><button class="main">${L('حفظ الطلب','Save order')}</button><button type="button" data-a="savego">${L('حفظ والانتقال للجدولة','Save and go to scheduling')}</button></div></form><div class="side"><h3>${L('إضافة قائمة كاملة','Add a whole list')}</h3><p>${L('الصق صفوف الطلبات من Excel دفعة واحدة.','Paste order rows from Excel in one go.')}</p><button type="button" data-a="paste">${L('لصق من Excel','Paste from Excel')}</button><h3 style="margin-top:26px">${L('آخر الطلبات المضافة','Latest orders added')}</h3><div id="rec"></div></div></div>`;
+  for(const[i,v]of was)if($(i)&&v)$(i).value=v}
+ $('rec').innerHTML=[...O.values()].sort((a,b)=>a.id<b.id?1:-1).slice(0,6).map(o=>`<div class="row"><div><b class="n">${esc(o.no)}</b> ${esc(o.desc)}<br><span class="m">${where.has(o.id)?L('مجدول','Scheduled'):L('غير مجدول','Unscheduled')}</span></div><button type="button" data-order="${esc(o.id)}">${L('فتح','Open')}</button></div>`).join('')||`<p class="m">${L('لا توجد طلبات بعد.','No orders yet.')}</p>`}
+function addSave(){const o=saveOrder('n',null);if(!o)return null;const b=blank();for(const k of['no','desc','loc','type','notes'])$('n-'+k).value='';for(const k of['dur','workers','pri','date'])$('n-'+k).value=b[k];return o}
+function openPaste(){show(L('لصق طلبات من Excel','Paste orders from Excel'),`<p style="margin-top:0">${L('انسخ الصفوف من Excel والصقها هنا. ترتيب الأعمدة: رقم الطلب، الوصف، الموقع، نوع العملية، المدة بالدقائق، عدد العمال، الأولوية (عاجل، مرتفع، عادي). رقم الطلب وحده يكفي، والأرقام المكررة تُتجاوز.','Copy rows from Excel and paste them here. Column order: order number, description, location, operation type, minutes, workers, priority (Urgent, High, Normal). The number alone is enough, and duplicates are skipped.')}</p><textarea id="p-text" rows="14" aria-label="${L('الصفوف','Rows')}"></textarea>`,`<button class="main">${L('إضافة الطلبات','Add orders')}</button>`,{k:'paste'})}
+const dig=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
+function savePaste(){const have=new Set([...O.values()].map(o=>o.no)),ops=[];let skip=0;for(const l of $('p-text').value.split(/\r?\n/)){const c=l.split('\t').map(x=>x.trim()),no=dig(c[0]||'');if(!no)continue;if(have.has(no)||!/\d/.test(no)){skip++;continue}have.add(no);const id=uid(),p=[['عاجل','urgent'],['مرتفع','high'],['عادي','normal']].findIndex(x=>x.includes((c[6]||'').toLowerCase())),ty=(c[3]||'').toLowerCase(),ct=S.cats.find(x=>ty&&(x.name===c[3]||(x.en||'').toLowerCase()===ty));ops.push({c:'orders',id,a:null,b:{id,no,desc:c[1]||'',loc:c[2]||'',type:ct?'':c[3]||'',...(ct?{cat:ct.id}:{}),dur:Math.round(+dig(c[4]||''))||120,workers:Math.round(+dig(c[5]||''))||4,pri:p<0?2:p,date:iso(new Date()),notes:''}})}
+ if(!ops.length)return toast(L('لم أجد أرقام طلبات جديدة في النص.','No new order numbers found in the text.'),1);close();commit(ops,L(`الطلبات المضافة: ${ops.length}`,`Orders added: ${ops.length}`)+(skip?L(`، والصفوف المتجاوزة: ${skip}`,`, rows skipped: ${skip}`):'')+'.')}
+/* settings */
+function openCfg(d){d=d||JSON.parse(JSON.stringify(S));const list=k=>`<h3>${kp(k)} (${d[k].length}${L(' من ',' of ')}${LIM[k]})</h3>${d[k].map((x,i)=>`<div class="row"><div><input id="c-${k}-${i}" placeholder="${L('الاسم بالعربي','Arabic name')}" aria-label="${kp(k)} ${i+1}" value="${esc(x.name)}"></div><div><input id="c-${k}-en-${i}" dir="ltr" placeholder="English" aria-label="${kp(k)} ${i+1} English" value="${esc(x.en||'')}"></div>${k==='cats'?'':`<label><input type="checkbox" id="c-${k}-on-${i}"${x.on===false?'':' checked'}>${L('متاح','Available')}</label>`}<button type="button" data-a="crm" data-k="${k}" data-i="${i}"${k==='cats'&&d.cats.length<2?' disabled':''}>${L('حذف','Delete')}</button></div>`).join('')}<p style="margin:8px 0"><button type="button" data-a="cadd" data-k="${k}"${d[k].length>=LIM[k]?' disabled':''}>${L('إضافة','Add')}</button></p>`;
+ const pol=[['block',L('منع الحفظ','Block saving')],['warn',L('تنبيه مع السماح','Warn but allow')]];
+ show(L('الإعدادات','Settings'),`<h3 style="margin-top:0">${L('الدوام','Working hours')}</h3><div class="f">${fld(L('بداية الدوام','Start'),`<input type="time" id="c-start" value="${hm(d.start)}">`)}${fld(L('نهاية الدوام','End'),`<input type="time" id="c-end" value="${hm(d.end)}">`)}${fld(L('تقسيم اليوم','Time slots'),sel('c-slot',[[15,L('كل 15 دقيقة','15 minutes')],[30,L('كل 30 دقيقة','30 minutes')],[60,L('كل ساعة','1 hour')],[120,L('كل ساعتين','2 hours')]],d.slot))}${fld(L('أقصى عدد عمال في الفترة','Most workers at once'),`<input type="number" id="c-max" min="1" inputmode="numeric" value="${d.maxWorkers}">`)}</div>
+ ${list('supervisors')}${list('cats')}
+ <h3>${L('أيام الإغلاق الأسبوعية','Weekly days off')}</h3><div class="chk">${W7.map(i=>`<label><input type="checkbox" id="c-cl-${i}"${d.closed.includes(i)?' checked':''}>${dn(i)}</label>`).join('')}</div>
+ <h3>${L('إجازات بتاريخ محدد','Holidays by date')}</h3>${d.holidays.map((h,i)=>`<div class="row"><div>${esc(dl(h))} ${pd(h).getFullYear()}</div><button type="button" data-a="hrm" data-i="${i}">${L('حذف','Delete')}</button></div>`).join('')}<div class="row"><div><input type="date" id="c-hol" aria-label="${L('تاريخ الإجازة','Holiday date')}"></div><button type="button" data-a="hadd">${L('إضافة','Add')}</button></div>
+ <h3>${L('عند تجاوز الموارد','When resources run out')}</h3><div class="f">${fld(L('العمالة والدينا والسائقون','Workers, dinas and drivers'),sel('c-policy',pol,d.policy))}${fld(L('تداخل المشرفين','Supervisor overlap'),sel('c-sup',pol,d.supPolicy))}</div>
+ ${list('dinas')}${list('drivers')}${admin?`<h3>${L('تغيير كلمات المرور','Change passwords')}</h3><div class="f">${ROLES().map(([k,t])=>fld(t,`<input type="password" id="pw-${k}" autocomplete="new-password" placeholder="${L('اتركها فارغة لإبقائها','Leave blank to keep')}">`,1)).join('')}<div class="w"><button type="button" data-a="pw">${L('تغيير كلمات المرور','Change passwords')}</button></div></div>`:''}`,`<button class="main">${L('حفظ الإعدادات','Save settings')}</button>`,{k:'cfg',d})}
+const LISTS=['dinas','drivers','supervisors','cats'];
+function readCfg(){const d=dlg.d;d.start=mh($('c-start').value);d.end=mh($('c-end').value);d.slot=+$('c-slot').value;d.maxWorkers=Math.max(1,Math.round(+$('c-max').value||1));d.closed=[0,1,2,3,4,5,6].filter(i=>$('c-cl-'+i).checked);d.policy=$('c-policy').value;d.supPolicy=$('c-sup').value;for(const k of LISTS)d[k].forEach((x,i)=>{x.name=$(`c-${k}-${i}`).value.trim();x.en=$(`c-${k}-en-${i}`).value.trim();if(k!=='cats')x.on=$(`c-${k}-on-${i}`).checked});return d}
+function saveCfg(){const d=readCfg();if(!(d.end>d.start))return toast(L('نهاية الدوام يجب أن تكون بعد بدايته.','Working hours must end after they start.'),1);for(const k of LISTS)for(const x of d[k]){if(!x.name)x.name=x.en||'';if(!x.name)return toast(L('أدخل اسمًا لكل عنصر أو احذفه.','Name every item or delete it.'),1)}
+ const a=all('settings').get('main')||null;close();if(commit([{c:'settings',id:'main',a,b:d}],L('حُفظت الإعدادات.','Settings saved.'))){const n=[...T.values()].filter(t=>t.status!=='done'&&check(t).E.length).length;if(n)toast(L(`حُفظت الإعدادات. الرحلات المتعارضة معها الآن: ${n}، وتظهر بإطار أحمر.`,`Settings saved. Trips now in conflict: ${n}, outlined in red.`),1)}}
+/* samples */
+function demo(){const t0=iso(new Date()),D=[];for(let i=-14;D.length<21&&i<30;i++){const s=iso(add(new Date(),i));if(!isClosed(s))D.push(s)}
+ const K=[['نقل مكاتب','مبنى أ','أثاث','move',60,6],['نقل خزائن ملفات','مبنى أ','أثاث','move',60,8],['تجهيز قاعة فعالية','القاعة الرئيسية','كراسي وطاولات','event',120,14],['نقل أجهزة مختبر','مبنى ج','أجهزة','move',90,10],['رفع مخلفات','الساحة الشمالية','مخلفات','other',60,8],['فك تجهيزات معرض','الساحة الجنوبية','منصات','event',90,12],['نقل أرشيف','مبنى د','وثائق','move',60,5],['نقل أثاث سكن','السكن','أثاث','move',120,12]];
+ const have=new Set([...O.values()].map(o=>o.no));let c=1000,n=nextNo();const mk=(i,date)=>{do c++;while(have.has(String(c)));const k=K[i%8];return{id:uid(),no:String(c),desc:k[0],loc:k[1],type:k[2],cat:S.cats.some(x=>x.id===k[3])?k[3]:S.cats[0].id,dur:k[4],workers:k[5],pri:i%7===2?0:i%3===0?1:2,date,notes:'',demo:true}};
+ const os=[],ts=[],sp=live('supervisors'),dv=live('dinas'),vr=live('drivers');let i=0,j=0;
+ for(const[x,d]of D.entries())for(let h=0;h<(x%3?1:2);h++){const oo=[mk(i++,iso(add(pd(d),-3)))];if(j%2===0)oo.push(mk(i++,iso(add(pd(d),-2))));const len=oo.reduce((s,o)=>s+o.dur,0),start=S.start+(h?S.slot*2:(x%3)*S.slot),t={id:uid(),no:n++,date:d,start,end:Math.min(S.end,start+len),orderIds:oo.map(o=>o.id),dina:dv[j%dv.length]?.id||'',driver:vr[j%vr.length]?.id||'',sup:sp[j%sp.length]?.id||'',workers:Math.max(...oo.map(o=>o.workers)),status:d<t0&&j%9!==3?'done':d>=t0&&x%4===3?'draft':'ok',notes:'',demo:true};if(d<t0){t.arrAt=t.start+[5,12,0,20][j%4];t.loadAt=t.arrAt+[25,35,20,45,30][j%5]}if(t.status==='done')t.aEnd=t.end+[0,10,-20,5,35][j%5]+(oo[0].cat==='event'?20:0);j++;if(check(t).E.length)continue;os.push(...oo);ts.push(t)}
+ for(let k=0;k<6;k++)os.push(mk(i++,iso(add(new Date(),-k))));
+ commit([...os.map(b=>({c:'orders',id:b.id,a:null,b})),...ts.map(b=>({c:'trips',id:b.id,a:null,b}))],L('أضيفت الأمثلة.','Samples added.'))}
+function undemo(){const ids=new Set([...O.values()].filter(o=>o.demo).map(o=>o.id)),ops=[];for(const t of T.values()){const k=t.orderIds.filter(i=>!ids.has(i));if(k.length===t.orderIds.length&&!t.demo)continue;ops.push({c:'trips',id:t.id,a:t,b:k.length?{...t,orderIds:k,demo:false}:null})}for(const i of ids)ops.push({c:'orders',id:i,a:O.get(i),b:null});commit(ops,L('حُذفت الأمثلة.','Samples removed.'))}
+/* ---------- events ---------- */
+let tt;function toast(m,e,u){const b=$('toast');b.className=e?'e':'';b.textContent=m;if(u){const x=document.createElement('button');x.type='button';x.textContent=L('تراجع','Undo');x.onclick=()=>{b.hidden=true;$('undo').click()};b.append(x)}($('dlg').open?$('dlg'):document.body).append(b);b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,e?7000:4500);return undefined}
+const keep=()=>{mem.set('page',page);mem.set('range',range);mem.set('lay',lay)};
+document.addEventListener('click',e=>{
+ if(Date.now()-noClick<250){e.preventDefault();e.stopPropagation();return}
+ const h=e.target.closest('[data-a],[data-res],[data-dp],[data-log],[data-wd],[data-join],[data-jump],[data-stg],[data-pg],[data-rg],[data-ly],[data-sel],[data-go],[data-fs],[data-sv],[data-order],[data-trip]');if(!h){const c=page==='board'&&writer&&!$('dlg').open&&e.target.closest('#cal .dc,#cal .cell[data-day]');if(c)c.classList.contains('dc')?newSlot(c.dataset.day,slotAt(c,e.clientY)):newSlot(c.dataset.day,S.start);return}const x=h.dataset;
+ if(x.stg){af.st=af.st===x.stg?'':x.stg;af.n=60;return render()}
+ if(x.res)return listTrips(x.res);
+ if(x.log){logTime(x.id,{[x.log]:nowM()});return}
+ if(x.wd){whD=x.wd===iso(new Date())?null:x.wd;return render()}
+ if(x.dp){dp=x.dp;return render()}
+ if(x.join)return joinTrip(x.o,x.join);
+ if(x.jump)return $('day-'+x.jump)?.scrollIntoView({behavior:'smooth',block:'start'});
+ if(x.pg){page=x.pg;keep();return render()}
+ if(x.rg){if(x.rg==='custom'){const[a,b]=span();from=iso(a);to=iso(b)}range=x.rg;$('cal').scrollTop=0;keep();return render()}
+ if(x.ly){lay=x.ly;keep();return render()}
+ if(x.sel){selDay=x.sel;return render()}
+ if(x.go){selDay=x.go;cur=pd(x.go);range='week';lay='cal';return render()}
+ if(x.fs){flt.sup=flt.sup===x.fs?'':x.fs;return render()}
+ if('sv'in x){svId=x.sv;return render()}
+ if(!x.a)return x.order?openOrder(x.order):openTrip(x.trip);
+ const d=dlg?.d,i=+x.i,redo=()=>{const y=$('db').scrollTop;openCfg(d);$('db').scrollTop=y},again=()=>{const y=$('db').scrollTop;drawTrip(d,dlg.orig);$('db').scrollTop=y};
+ ({demo,undemo,more(){af.n+=100;track(...span())},
+ auto(){readTrip();for(const k in KIND){const f=KIND[k];if(!d[f])d[f]=free(k,d)}if(!d.workers)d.workers=need(d.orderIds);again()},
+ up(){readTrip();[d.orderIds[i-1],d.orderIds[i]]=[d.orderIds[i],d.orderIds[i-1]];again()},
+ rm(){readTrip();d.orderIds.splice(i,1);again()},
+ approve(){readTrip();d.status='ok';saveTrip()},
+ fin(){readTrip();d.status='done';d.aEnd=nowM();saveTrip()},
+ deltrip(){delTrip(d.id)},
+ sched(){const o=saveOrder('o',dlg.id,1),day=$('o-day').value,s=mh($('o-start').value);if(!o)return;if(!day||isNaN(s))return toast(L('حدد اليوم والوقت.','Set the day and time.'),1);newTrip(o.id,day,s)},
+ gotrip(){openTrip(where.get(dlg.id))},
+ unsched(){const id=dlg.id;close();release(id)},
+ delorder(){const id=dlg.id,o=O.get(id),r=withOrder(id,null);if(r.err)return toast(r.err,1);close();commit([...r.ops,{c:'orders',id,a:o,b:null}],L(`حُذف الطلب ${o.no}.`,`Order ${o.no} deleted.`))},
+ cadd(){readCfg();d[x.k].push({id:x.k[0]+uid(),name:'',en:'',on:true});redo();$(`c-${x.k}-${d[x.k].length-1}`).focus()},
+ crm(){readCfg();const r=d[x.k][i],f=KIND[x.k];if(f&&[...T.values()].some(t=>t[f]===r.id))return toast(L(`«${r.name}» مرتبط برحلات. ألغِ «متاح» بدل الحذف، أو عدّل اسمه.`,`“${nm(r)}” is on trips. Clear “Available” instead, or rename it.`),1);d[x.k].splice(i,1);redo()},
+ hadd(){const v=$('c-hol').value;readCfg();if(v&&!d.holidays.includes(v)){d.holidays.push(v);d.holidays.sort();redo()}},
+ hrm(){readCfg();d.holidays.splice(i,1);redo()},
+ savego(){if(addSave()){page='board';keep();render()}},paste(){openPaste()},
+ pw(){savePw()},whed(){editTimes(x.id)},full(){const e=$('tv');document.fullscreenElement?document.exitFullscreen():e.requestFullscreen?.().catch(()=>toast(L('لم يسمح المتصفح بملء الشاشة. اضغط F11.','The browser did not allow full screen. Press F11.'),1))},slotok(){slotSave(1)},
+ sauto(){slotSync();for(const k in KIND){const f=KIND[k];if(!$('s-'+f).value)$('s-'+f).value=free(k,d)}slotSync()},
+ cptext(){copy(svText())},cplink(){copy(LINK+'#sup'+(svId?'-'+svId:''))}
+ })[x.a]?.()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drag)finish(false);if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('div[data-trip],tr[data-trip],tr[data-order]')){e.preventDefault();const d=e.target.dataset;d.trip?openTrip(d.trip):openOrder(d.order)}});
+$('df').onsubmit=e=>{e.preventDefault();if(!dlg)return;if(dlg.k==='trip'){readTrip();saveTrip()}else if(dlg.k==='slot')slotSave();else if(dlg.k==='wh'){const v=i=>{const m=mh($(i).value);return isNaN(m)?null:m};if(logTime(dlg.id,{arrAt:v('w-arr'),loadAt:v('w-load')}))close()}else if(dlg.k==='order'){if(saveOrder('o',dlg.id))close()}else if(dlg.k==='paste')savePaste();else if(dlg.k==='cfg')saveCfg()};
+$('db').addEventListener('change',e=>{if(dlg?.k==='slot')return slotSync();if(dlg?.k!=='trip')return;const d=readTrip();if(e.target.id==='t-add'&&e.target.value){const o=O.get(e.target.value),b=joined(d,o);Object.assign(d,{orderIds:b.orderIds,workers:b.workers,end:b.end});drawTrip(d,dlg.orig)}else if(/^t-(date|start|end)$/.test(e.target.id)&&!isNaN(d.start)&&!isNaN(d.end)&&d.date){const y=$('db').scrollTop,f=e.target.id;drawTrip(d,dlg.orig);$('db').scrollTop=y;$(f).focus()}else tripMsgs()});
+$('db').addEventListener('input',e=>{if(dlg?.k==='trip'&&e.target.id==='t-workers'){readTrip();tripMsgs()}});
+$('q').oninput=tray;
+$('q').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('.ord')?.click()};
+$('ad').addEventListener('submit',e=>{e.preventDefault();if(addSave())$('n-no').focus()});
+$('cfg').onclick=()=>openCfg();
+document.querySelectorAll('[data-lang]').forEach(e=>e.onclick=()=>{lang=e.dataset.lang;mem.set('lang',lang);words();render()});
+$('oned').onchange=()=>{if($('oned').value){cur=pd($('oned').value);render()}};
+for(const i of['from','to'])$(i).onchange=()=>{if(!$(i).value)return;if(i==='from')from=$(i).value;else to=$(i).value;render()};
+$('an').addEventListener('input',e=>{const k={aq:'q',acat:'cat',asup:'sup'}[e.target.id];if(!k)return;af[k]=e.target.value;af.n=60;pipe(...span());track(...span())});
+$('cal').addEventListener('input',e=>{if(e.target.id==='fq')flt.q=e.target.value;else if(e.target.id==='fst')flt.st=e.target.value;else return;tbody(...span())});
+const go=n=>{cur=range==='day'?add(cur,n):range==='week'?add(cur,7*n):range==='two'?add(cur,14*n):new Date(cur.getFullYear(),cur.getMonth()+n*+range.slice(1),1);if(range==='week')selDay=iso(sat(cur));render()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('today').onclick=()=>{cur=new Date();selDay=null;render()};
+$('csv').onclick=async()=>{const fo=page==='an',l=fo?follow(...span()):page==='board'&&lay==='table'?rows(...span()):inR(...span());if(!l.length)return toast(L('لا توجد بيانات في هذه الفترة لتصديرها.','Nothing in this period to export.'),1);const c=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const R=fo?l.map(orderRow):l.map(t=>({...tripRow(t),[L('الوصول إلى المستودع','Reached warehouse')]:t.arrAt==null?'':t12(t.arrAt),[L('انتهاء التحميل','Loading finished')]:t.loadAt==null?'':t12(t.loadAt),[L('الانتهاء الفعلي','Actual end')]:t.aEnd==null?'':t12(t.aEnd),[L('النتيجة','Result')]:RES()[res(t)]||'',[L('التاريخ','Date')]:t.date,[L('اليوم','Day')]:dn(pd(t.date).getDay()),[L('ملاحظات','Notes')]:t.notes||''}));
+ try{await dls.save({filename:(fo?L('متابعة الطلبات ','Orders '):L('جدول الرحلات ','Trips '))+iso(new Date())+'.csv',data:'\ufeff'+[Object.keys(R[0]),...R.map(Object.values)].map(r=>r.map(c).join(',')).join('\r\n')})}catch{toast(L('لم يُحفظ الملف.','The file was not saved.'),1)}};
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(render,120)});
+setInterval(()=>{if(role&&!dlg&&!document.hidden&&['sv','an','tv','wh'].includes(page))render()},60000);
+addEventListener('claude:export',e=>{if($('tb')&&page==='board'&&lay==='table')e.detail.setRows('#tb table',rows(...span()).map(tripRow))});
+const link=()=>{if(location.hash==='#today'){want='all';if(role&&PG[role].includes('tv')){page='tv';return true}return}const m=/^#sup(?:-([\w-]+))?$/.exec(location.hash);if(!m)return;want=m[1]||'all';if(role&&PG[role].includes('sv')){page='sv';svId=m[1]||''}return true};
+addEventListener('hashchange',()=>{if(link())render()});
+/* ---------- sign-in: a door for each role; real edit rights come from the share level ---------- */
+const SALT='tds-7f3a91c2';let AUTH={mgr:'f168e2930a9ef052739e100b8390002b25af1b1df852a6a8d2aaa0ef02f3b231',disp:'ec956d64bc08312534ff62fc995e1047f5a18d0b508e8882ac47534524241dfe',sup:'c2c92e7d6ba85c5144392ea6658119ac7f25cc8cfd961117352e0138be711748',wh:'9bdd278092fd1286a35e9b851e7935afc5e49cb79d685766c995a7fa4bc004c3'},authUp;const authReady=new Promise(f=>authUp=f);
+async function hash(p){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(SALT),iterations:150000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let want='';
+function gate(){const a=$('l-role'),v=a.value||(want?'sup':'mgr');a.innerHTML=ROLES().map(([k,t])=>`<option value="${k}">${t}</option>`).join('');a.value=v}
+$('l-eye').onclick=()=>{const i=$('l-pw');i.type=i.type==='password'?'text':'password';i.focus()};
+$('l-role').onchange=()=>{$('lerr').textContent='';$('l-pw').value=''};
+const sess={get(){for(const f of[()=>sessionStorage,()=>localStorage])try{const v=JSON.parse(f().getItem('who'));if(v&&PG[v.role])return v}catch{}return null},set(v,keep){try{sessionStorage.setItem('who',JSON.stringify(v));keep?localStorage.setItem('who',JSON.stringify(v)):localStorage.removeItem('who')}catch{}},clear(){try{sessionStorage.removeItem('who');localStorage.removeItem('who')}catch{}}};
+$('lf').onsubmit=async e=>{e.preventDefault();const p=dig($('l-pw').value.trim()),k=$('l-role').value,er=t=>{$('lerr').textContent=t;$('l-go').disabled=false};if(!p)return er(L('أدخل كلمة المرور.','Enter the password.'));
+ $('l-go').disabled=true;$('lerr').textContent='';
+ if(window.claude?.signIn){const e=await claude.signIn(k,p,$('l-rem').checked);if(e)return er({pw:L('كلمة المرور غير صحيحة.','Wrong password.'),many:L('محاولات كثيرة. انتظر دقائق ثم أعد المحاولة.','Too many attempts. Wait a few minutes.')}[e]||L('تعذر الاتصال بخدمة الدخول.','Cannot reach the sign-in service.'))}else{
+ const up=await Promise.race([authReady.then(()=>1),new Promise(f=>setTimeout(()=>f(0),10000))]);if(!up)return er(L('تعذر الوصول إلى البيانات. تحقق من الاتصال وأعد المحاولة.','Cannot reach the data. Check your connection and try again.'));
+ if(await hash(p)!==AUTH[k]){await new Promise(f=>setTimeout(f,700));$('l-pw').value='';$('l-pw').focus();return er(L('كلمة المرور غير صحيحة.','Wrong password.'))}}
+ $('l-go').disabled=false;$('l-pw').value='';$('l-pw').type='password';role=k;svId=k==='sup'&&want!=='all'?want:'';page=k==='sup'&&location.hash==='#today'?'tv':PG[k][0];sess.set({role:k,sup:svId},$('l-rem').checked);render()};
+$('out').onclick=async()=>{sess.clear();if(window.claude?.signOut){await claude.signOut();return location.reload()}role=null;hist=[];flt={sup:'',st:'',q:''};af={q:'',st:'',cat:'',sup:'',n:60};$('an').dataset.k='';$('l-pw').value='';render()};
+async function savePw(){const o={};for(const k of['mgr','disp','sup','wh']){const v=dig($('pw-'+k).value.trim());if(v)o[k]=await hash(v)}if(!Object.keys(o).length)return toast(L('أدخل كلمة مرور جديدة واحدة على الأقل.','Enter at least one new password.'),1);
+ try{if(!db)throw 0;await db.doc('auth/main').set({...AUTH,...o});AUTH={...AUTH,...o};for(const k of['mgr','disp','sup','wh'])$('pw-'+k).value='';toast(L('تغيّرت كلمات المرور.','Passwords changed.'))}catch{toast(L('لم تتغير كلمات المرور. يغيّرها مالك المنصة أو من لديه مستوى «محرر» فقط.','Passwords were not changed. Only the owner or an Editor can change them.'),1)}}
+/* ---------- boot ---------- */
+const say=(a,e)=>{const n=$('note');if(a){n.dataset.lock=1;n.textContent=L(a,e);n.hidden=false}else{delete n.dataset.lock;n.hidden=true}};
+async function boot(d){
+ lang=mem.get('lang')==='en'?'en':'ar';const who=d?.who||(window.claude?.session?await claude.session():sess.get());if(who){role=who.role;if(who.sup)svId=who.sup}
+ const r=mem.get('range');if(RANGES().some(x=>x[0]===r)&&r!=='custom')range=r;else if(innerWidth<720)range='day';if(mem.get('lay')==='table')lay='table';
+ const pg=mem.get('page');let chosen=PAGES().some(x=>x[0]===pg);if(chosen)page=pg;
+ if(role&&!chosen)page=PG[role][0];
+ if(d?.range){({page,range,lay,from,to,sel:selDay}=d);mode=d.mode||mode;cur=pd(d.cur);chosen=true}
+ else if(cur.getDay()===5&&isClosed(iso(cur))){cur=add(cur,1);selDay=iso(cur)}
+ if(link())chosen=true;
+ words();sync();render();if(d?.ad?.length){addPage($('ad'));for(const[i,v]of d.ad)if($(i))$(i).value=v}
+ const local=()=>{ready=true;authUp();say('التخزين غير متاح في هذا العرض: يمكنك التجربة، لكن لن يُحفظ شيء بعد الإغلاق.','Storage is not available in this view: you can try things, but nothing is kept after closing.');render()};
+ if(!window.claude?.use)return local();
+ claude.use('downloads').then(x=>{dls=x;render()}).catch(()=>{});
+ let tm;const late=()=>setTimeout(()=>say('تعذر الوصول إلى البيانات حتى الآن، والمحاولة مستمرة.','Data cannot be reached yet. Still trying.'),10000);if(!claude.signIn)tm=late();
+ /* access follows the share level: view-only people get the supervisor page */
+ let u=null;try{[u,db]=await Promise.all([claude.use('user').catch(()=>null),claude.use('db').catch(()=>null)])}catch{}
+ if(u){const[own,ed,w]=await Promise.all([u.isOwner(),u.canEdit(),u.can('data.write')]);level=own||ed||w===true;admin=own||ed}
+ if(!db){clearTimeout(tm);return local()}
+ if(claude.signIn)tm=late();render();const got=new Set();
+ if(!claude.signIn)db.doc('auth/main').onSnapshot(s=>{if(s.metadata.fromCache)return;const v=s.exists?s.data():{};for(const k in AUTH)if(typeof v[k]==='string')AUTH[k]=v[k];authUp()},()=>{});
+ for(const c of['orders','trips','settings'])db.collection(c).onSnapshot(s=>{base[c]=new Map(s.docs.map(x=>[x.id,norm(c,x.id,x.data())]));
+  if(!s.metadata.fromCache)got.add(c);if(got.size===3&&!ready){ready=true;clearTimeout(tm);say('')}
+  sync();render();if(got.size===3&&d?.draft&&T.has(d.draft.d.id)){drawTrip(d.draft.d,d.draft.orig);d.draft=null}},()=>{clearTimeout(tm);ready=false;say('انقطع الاتصال بالبيانات، والتعديل متوقف. أعد فتح الصفحة.','The connection to the data was lost and editing is paused. Open the page again.')})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({who:role?{role,sup:svId}:null,mode,page,range,lay,from,to,cur:iso(cur),sel:selDay,ad:[...$('ad').querySelectorAll('form [id]')].map(e=>[e.id,e.value]),draft:dlg?.k==='trip'?{d:readTrip(),orig:dlg.orig}:null}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

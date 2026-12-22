@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function email() { return request.auth != null ? request.auth.token.email : ''; }
+    function isDispatcher() { return email() == 'dispatcher@transport.example'; }
+    function isStaff() {
+      return email() in ['manager@transport.example', 'dispatcher@transport.example', 'supervisor@transport.example', 'warehouse@transport.example'];
+    }
+    // The warehouse keeper may only record arrival and end of loading.
+    function warehouseTimesOnly() {
+      return email() == 'warehouse@transport.example'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['arrAt', 'loadAt']);
+    }
+    match /orders/{id}   { allow read: if isStaff(); allow write: if isDispatcher(); }
+    match /trips/{id}    { allow read: if isStaff(); allow write: if isDispatcher(); allow update: if warehouseTimesOnly(); }
+    match /settings/{id} { allow read: if isStaff(); allow write: if isDispatcher(); }
+  }
+}
