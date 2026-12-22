@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <title>KFUPM LOGISTICS</title>
@@ -62,7 +62,7 @@ bdi,.n{font-variant-numeric:tabular-nums}.n bdi{direction:ltr}.m{color:var(--mut
 #login .rem{display:flex;gap:11px;align-items:center;color:#dfe6f2}#login .rem input{width:24px;height:24px;min-height:0;margin:0}#login .main{min-height:58px;font-size:20px;font-weight:700;border:1px solid #d8a95c;border-radius:9px;background:#1f54dd;display:flex;align-items:center;justify-content:center}#login .main:hover{background:#2b63f2}#lerr{margin:0;color:#ff9c8b;font-weight:500;min-height:23px}#login .tip{margin:-6px 0 0;font-size:14px;color:#8e9ab0}
 .lang2{position:absolute;top:18px;inset-inline-end:18px;z-index:1}
 .mv{animation:mv 9s linear infinite}@keyframes mv{from{stroke-dashoffset:263}to{stroke-dashoffset:-526}}
-@media(max-width:900px){#login{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(236px,40vh) auto;align-content:start}#login .pic{border-inline-end:0;border-bottom:2px solid #d8a95c}#login .pic div{padding:20px 18px}#login .side{padding:26px 18px 34px;place-items:start center;position:static}#login form{gap:14px}.lang2{top:12px;inset-inline-end:12px;background:#0c111acc}#login h1{font-size:clamp(21px,6.2vw,34px);padding-inline-end:142px;text-align:start!important}[dir=rtl] #login h1{direction:rtl}}
+@media(max-width:900px){#login{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(236px,40vh) auto;align-content:start}#login .pic{border-inline-end:0;border-bottom:2px solid #d8a95c}#login .pic div{padding:20px 18px}#login .side{padding:26px 18px 34px;place-items:start center;position:static}#login form{gap:14px}.lang2{top:12px;inset-inline-end:12px;background:#0c111acc}#login h1{font-size:clamp(21px,6.2vw,34px);text-align:start!important}[dir=rtl] #login h1{direction:rtl}}
 @media(max-height:560px) and (min-width:901px){#login .side{padding-block:70px 20px}}
 #me{font-weight:500}
 .lgs{display:flex;border:1px solid #ffffff66;border-radius:10px;overflow:hidden;flex:none}.lgs button{border:0!important;border-radius:0;background:none;color:#fff;min-height:40px;padding:4px 12px}.lgs button[aria-pressed=true]{background:#fff!important;color:#0c1f4f!important;font-weight:700}
@@ -86,7 +86,7 @@ bdi,.n{font-variant-numeric:tabular-nums}.n bdi{direction:ltr}.m{color:var(--mut
 <p class="tip" data-ar="كلمة مرور المنصة، وليست كلمة مرور حسابك الجامعي." data-en="The platform password, not your university account password."></p>
 <label class="rem"><input type="checkbox" id="l-rem"><span data-ar="تذكرني على هذا الجهاز" data-en="Remember me on this device"></span></label>
 <button class="main" id="l-go" data-ar="دخول" data-en="Sign in"></button><p id="lerr" role="alert"></p></form>
-<div class="lgs lang2" role="group" aria-label="Language"><button type="button" data-lang="ar" lang="ar">عربي</button><button type="button" data-lang="en" lang="en">English</button></div></div></section>
+</div></section>
 <header class="top">
 <h1>KFUPM LOGISTICS</h1>
 <div class="lgs" role="group" aria-label="Language"><button type="button" data-lang="ar" lang="ar">عربي</button><button type="button" data-lang="en" lang="en">English</button></div>
@@ -264,7 +264,7 @@ body{padding-bottom:70px}body.solo{padding-bottom:0}#toast{bottom:84px}.bar{gap:
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const LINK=window.claude?.signIn?location.origin+location.pathname:'https://claude.ai/artifact/HMWHK9mUF5x4aZHQuDKAvC';
-let lang='ar';const L=(a,e)=>lang==='ar'?a:e;
+let lang='en';const L=(a,e)=>lang==='ar'?a:e;
 const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 /* ---------- defaults & state ---------- */
 const eight=(p,a,e)=>[1,2,3,4,5,6,7,8].map(i=>({id:p+i,name:a+' '+i,en:e+' '+i,on:true}));
@@ -280,7 +280,7 @@ const pri=()=>[L('عاجل','Urgent'),L('مرتفع','High'),L('عادي','Norma
 const stat=()=>({draft:L('مسودة','Draft'),ok:L('معتمدة','Approved'),run:L('قيد التنفيذ','In progress'),done:L('مكتملة','Completed')});
 const dn=i=>(lang==='ar'?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])[i];
 const RANGES=()=>[['day',L('يوم','Day')],['week',L('أسبوع','Week')],['two',L('أسبوعان','2 weeks')],['m1',L('شهر','Month')],['m3',L('3 أشهر','3 months')],['m6',L('6 أشهر','6 months')],['m12',L('سنة','Year')],['custom',L('مدة محددة','Custom')]].filter(x=>role!=='mgr'||['day','week','m1','custom'].includes(x[0]));
-const PG={mgr:['an','perf'],disp:['board','an','sv','tv','wh','add','perf','deep'],sup:['sv','tv'],wh:['wh']},ROLES=()=>[['mgr',L('المدير','Manager')],['disp',L('المنسق (الديسباتشر)','Dispatcher')],['sup',L('المشرف','Supervisor')],['wh',L('أمين المستودع','Warehouse keeper')]];
+const PG={mgr:['an','tv','perf'],disp:['board','an','sv','tv','wh','add','perf','deep'],sup:['sv','tv'],wh:['wh']},ROLES=()=>[['mgr',L('المدير','Manager')],['disp',L('المنسق (الديسباتشر)','Dispatcher')],['sup',L('المشرف','Supervisor')],['wh',L('أمين المستودع','Warehouse keeper')]];
 const PAGES=()=>[['board',L('الجدولة','Scheduling')],['an',L('متابعة الطلبات','Order follow-up')],['sv',role==='sup'?L('جدول الأسبوع','Week'):L('المشرفون','Supervisors')],['tv',L('شاشة اليوم','Today screen')],['wh',L('المستودع','Warehouse')],['add',L('إضافة طلب','New order')],['perf',role==='mgr'?L('التحليلات','Analytics'):L('المؤشرات','Indicators')],['deep',L('التحليل العميق','Deep analysis')]];
 const ICO={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',wh:'<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>',board:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',an:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',sv:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.5.8 3.5 3 3.5 5.5"/>',add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',perf:'<path d="M5 20v-7M12 20V5M19 20v-11"/>',deep:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 12l2-2 2 2 3-3"/>'},SHORT=()=>({tv:L('اليوم','Today'),wh:L('المستودع','Warehouse'),board:L('الجدولة','Schedule'),an:L('المتابعة','Follow-up'),sv:role==='sup'?L('الأسبوع','Week'):L('المشرفون','Teams'),add:L('طلب جديد','New'),perf:role==='mgr'?L('التحليلات','Analytics'):L('المؤشرات','KPIs'),deep:L('التحليل','Analysis')});
 const base={orders:new Map(),trips:new Map(),settings:new Map()},pend={orders:new Map(),trips:new Map(),settings:new Map()};
@@ -398,7 +398,7 @@ let G=null;
 function words(){const h=document.documentElement;h.lang=lang;h.dir=L('rtl','ltr');document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[lang]);
  $('q').placeholder=L('ابحث برقم أو وصف أو موقع','Search number or place');document.querySelectorAll('[data-lang]').forEach(e=>e.ariaPressed=String(e.dataset.lang===lang));$('cfg').ariaLabel=$('cfg').title=L('الإعدادات','Settings');$('out').ariaLabel=$('out').title=L('خروج','Sign out');$('l-eye').ariaLabel=L('إظهار كلمة المرور','Show password');gate();$('prev').textContent=L('›','‹');$('next').textContent=L('‹','›');$('prev').ariaLabel=L('السابق','Previous');$('next').ariaLabel=L('التالي','Next')}
 const seg=(id,l,v,k)=>$(id).innerHTML=l.map(([a,b])=>`<button data-${k}="${a}" aria-pressed="${a===v}">${b}</button>`).join('');
-function render(){
+function render(){{const l=role==='disp'&&mem.get('lang')==='ar'?'ar':'en';document.querySelector('.top .lgs').hidden=role!=='disp';if(l!==lang){lang=l;words()}}
  if(drag){dirty=true;return}dirty=false;
  writer=level&&role==='disp';$('login').hidden=!!role;if(!role){gate();return}
  const may=PG[role].filter(x=>x!=='add'||writer);if(!may.includes(page))page=may[0];if(!RANGES().some(x=>x[0]===range))range='week';mode={perf:'perf',deep:'deep'}[page]||'follow';const pg=page,isA=['an','perf','deep'].includes(pg),bd=pg==='board';$('newo').hidden=!writer;$('me').textContent=ROLES().find(x=>x[0]===role)[1];
@@ -851,7 +851,7 @@ async function savePw(){const o={};for(const k of['mgr','disp','sup','wh']){cons
 /* ---------- boot ---------- */
 const say=(a,e)=>{const n=$('note');if(a){n.dataset.lock=1;n.textContent=L(a,e);n.hidden=false}else{delete n.dataset.lock;n.hidden=true}};
 async function boot(d){
- lang=mem.get('lang')==='en'?'en':'ar';const who=d?.who||(window.claude?.session?await claude.session():sess.get());if(who){role=who.role;if(who.sup)svId=who.sup}
+ const who=d?.who||(window.claude?.session?await claude.session():sess.get());if(who){role=who.role;if(who.sup)svId=who.sup}
  const r=mem.get('range');if(RANGES().some(x=>x[0]===r)&&r!=='custom')range=r;else if(innerWidth<720)range='day';if(mem.get('lay')==='table')lay='table';
  const pg=mem.get('page');let chosen=PAGES().some(x=>x[0]===pg);if(chosen)page=pg;
  if(role&&!chosen)page=PG[role][0];
